@@ -642,6 +642,12 @@ Testado na integração (sem token, outra origem, cross-site).
   - **Tentar de novo é seguro:** o navegador manda uma chave por tentativa (vira o id do pedido). Se o pedido daquela chave já entrou, é recente (15 min), está pendente e tem o mesmo CPF, o servidor abre o chat dele (`srv_reclaim_order`, auditado como `pedido_recuperado`).
   - Limites por IP: 20 pedidos a cada 10 min e 1 a cada 5 s (antes 5 e 30 s). Na live, muita gente de celular sai pelo mesmo IP da operadora (CGNAT).
 
+## D-092 · Casa sempre digitada e uma foto só
+
+**Status:** Implementada (02/12/2026, pedido do streamer: ele troca de casa com frequência).
+- Saem a escolha de foto 1win/Chillbet (D-089) e a casa fixa do ambiente (`PLATFORM_NAME`/`PLATFORM_SIGNUP_URL`, D-086). Toda banca usa a mesma foto (Pitchula de moletom sem logo) e a casa + link digitados na criação.
+- Banca antiga sem casa mostra só "casa" e nenhum link. As variáveis antigas ainda são aceitas no `.env`, mas ignoradas. A coluna `bancas.foto` fica no banco sem uso (nada a migrar).
+
 ---
 
 ## Registro de mudanças
@@ -667,3 +673,4 @@ Testado na integração (sem token, outra origem, cross-site).
 | 29/10/2026 | Foto por banca, sem ID, Enter no chat, número por banca, apagar histórico (D-089) |
 | 29/10/2026 | Pix único por banca; fila andando com reserva de 20 s (D-090) |
 | 31/10/2026 | Desempenho com fila cheia; tentar de novo recupera o pedido (D-091) |
+| 02/12/2026 | Casa sempre digitada; foto única (D-092) |

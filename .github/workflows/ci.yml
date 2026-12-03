@@ -43,8 +43,6 @@ jobs:
       UPSTASH_REDIS_REST_TOKEN: token-local-de-teste
       SITE_URL: http://localhost:3000
       DEPLOY_MODE: managed
-      PLATFORM_NAME: 4fly
-      PLATFORM_SIGNUP_URL: https://go.aff.4fly.game/3kxqo488
       NEXT_TELEMETRY_DISABLED: "1"
       LOGS: ${{ github.workspace }}/.ci-logs
     defaults:

@@ -10,10 +10,10 @@ import { z } from "zod";
 const deployMode = z.enum(["managed", "cloudflare_locked", "tunnel"]).default("managed");
 
 export const serverEnvSchema = z.object({
-  /** Nome da plataforma usado nos textos (ex.: "4fly"). */
-  PLATFORM_NAME: z.string().trim().min(1).max(40),
-  /** Link de cadastro na plataforma. Vazio = o link some da página. Só https. */
-  PLATFORM_SIGNUP_URL: z.union([z.literal(""), z.url({ protocol: /^https$/ })]).default(""),
+  /** Não é mais usado (D-092): cada banca tem a própria casa e o próprio link. Aceito por compatibilidade. */
+  PLATFORM_NAME: z.string().trim().max(40).default(""),
+  /** Não é mais usado (D-092). Aceito por compatibilidade com arquivos .env antigos. */
+  PLATFORM_SIGNUP_URL: z.string().trim().max(500).default(""),
   /** Modo de deploy: decide se CF-Connecting-IP é confiável (D-031). */
   DEPLOY_MODE: deployMode,
 });

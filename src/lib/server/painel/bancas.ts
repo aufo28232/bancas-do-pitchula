@@ -30,8 +30,6 @@ const zLinkAfiliado = z
   .max(500)
   .regex(/^https:\/\/[^\s<>"]+$/)
   .pipe(z.url({ protocol: /^https$/ }));
-/** Foto da página da banca: só as duas da lista (D-089); o banco confere de novo. */
-const zFoto = z.enum(["1win", "chillbet"]);
 const zCents = z.number().int().positive();
 const zVagas = z.number().int().min(1).max(10_000);
 
@@ -51,10 +49,9 @@ const corpoCriar = z.object({
   vagas: zVagas,
   ipLimit: z.boolean(),
   idem: zId,
-  // Sem casa/link (chamadas antigas): a página usa PLATFORM_NAME/PLATFORM_SIGNUP_URL.
+  // Sem casa/link (chamadas antigas): a página mostra só "casa" e nenhum link (D-092).
   casa: zCasa.optional(),
   linkAfiliado: zLinkAfiliado.optional(),
-  foto: zFoto.optional(),
 });
 
 export const postCriarBanca = mutacao("painel/bancas/criar", async (ctx) => {
@@ -78,7 +75,6 @@ export const postCriarBanca = mutacao("painel/bancas/criar", async (ctx) => {
           p_idem: d.idem,
           p_platform_name: d.casa ?? null,
           p_signup_url: d.linkAfiliado ?? null,
-          p_foto: d.foto ?? null,
         },
         { token: staff.token },
       );
@@ -103,7 +99,6 @@ const corpoEditar = z.object({
   ipLimit: z.boolean().optional(),
   casa: zCasa.optional(),
   linkAfiliado: zLinkAfiliado.optional(),
-  foto: zFoto.optional(),
 });
 
 export const postEditarBanca = mutacao("painel/bancas/editar", async (ctx) => {
@@ -124,7 +119,6 @@ export const postEditarBanca = mutacao("painel/bancas/editar", async (ctx) => {
         p_ip_limit: d.ipLimit ?? null,
         p_platform_name: d.casa ?? null,
         p_signup_url: d.linkAfiliado ?? null,
-        p_foto: d.foto ?? null,
       },
       { token: staff.token },
     );

@@ -7,22 +7,18 @@ import { RetomarPedido } from "@/components/pedido/retomar-pedido";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/config/site";
 import { formatarReais } from "@/lib/dinheiro";
-import { getSecurityEnv, getServerEnv } from "@/lib/env";
+import { getSecurityEnv } from "@/lib/env";
 import { codigoDoSlug } from "@/lib/server/codigo-banca";
 import { bancaPublica } from "@/lib/server/publico/banca";
 import { theme } from "@/theme/theme";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Foto escolhida na criação da banca (D-089); banca antiga usa a padrão. */
-function fotoDaBanca(f: "1win" | "chillbet" | null) {
-  return f ? theme.fotosBanca[f] : theme.photo;
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const codigo = codigoDoSlug((await params).slug);
   const banca = codigo ? await bancaPublica(codigo) : null;
-  const foto = fotoDaBanca(banca?.foto ?? null);
+  // Foto única de todas as bancas (D-092).
+  const foto = theme.photo;
   const titulo = banca ? `Banca do ${site.streamer} · ${banca.name}` : `Bancas do ${site.streamer}`;
   const descricao = banca
     ? `${formatarReais(banca.per_person_cents)} por pessoa. Site oficial.`
@@ -62,12 +58,12 @@ export default async function PaginaBanca({ params }: Props) {
   const banca = await bancaPublica(codigo);
   // Banca encerrada ou inexistente: o link deixou de existir (D-044).
   if (!banca) redirect("/");
-  const foto = fotoDaBanca(banca.foto);
+  const foto = theme.photo;
 
-  // Casa e link da banca (D-086); banca antiga sem casa usa o padrão do ambiente.
-  const env = getServerEnv();
-  const casa = banca.platform_name ?? env.PLATFORM_NAME;
-  const linkCadastro = banca.platform_name ? (banca.signup_url ?? "") : env.PLATFORM_SIGNUP_URL;
+  // Casa e link digitados na criação da banca (D-086). Sem casa fixa no site (D-092):
+  // banca antiga sem casa mostra só "casa" e nenhum link.
+  const casa = banca.platform_name ?? "casa";
+  const linkCadastro = banca.signup_url ?? "";
   const { TURNSTILE_SITE_KEY } = getSecurityEnv();
 
   return (
