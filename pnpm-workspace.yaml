@@ -8,3 +8,9 @@ allowBuilds:
   esbuild: false
   # sharp (comprovantes): o binário vem no pacote opcional @img/sharp-<plataforma>.
   sharp: false
+
+# Correções de segurança em dependências indiretas (D-092).
+# cross-spawn < 7.1.0: injeção de comando no Windows (GHSA-ghv9-86vm-4v8m). Só chega
+# pelo eslint (ferramenta de desenvolvimento), mas a versão corrigida é compatível.
+overrides:
+  cross-spawn: ">=7.1.0 <8.0.0"
