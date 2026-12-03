@@ -54,7 +54,9 @@ export async function rpc<T>(funcao: string, args: Record<string, unknown>, cred
       method: "POST",
       headers: cabecalhos(cred),
       body: JSON.stringify(args),
-      signal: AbortSignal.timeout(8000),
+      // D-093: o Supabase grátis às vezes trava 5–15 s sob carga. Esperar mais é melhor
+      // que devolver erro (o pedido costuma entrar mesmo assim).
+      signal: AbortSignal.timeout(20_000),
       cache: "no-store",
     });
   } catch {

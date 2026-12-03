@@ -33,7 +33,7 @@ async function chamar(
       method: metodo,
       headers,
       body: opcoes.corpo === undefined ? undefined : JSON.stringify(opcoes.corpo),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(20_000), // D-093
       cache: "no-store",
     });
   } catch {

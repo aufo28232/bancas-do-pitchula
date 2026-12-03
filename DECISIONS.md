@@ -648,6 +648,14 @@ Testado na integração (sem token, outra origem, cross-site).
 - Saem a escolha de foto 1win/Chillbet (D-089) e a casa fixa do ambiente (`PLATFORM_NAME`/`PLATFORM_SIGNUP_URL`, D-086). Toda banca usa a mesma foto (Pitchula de moletom sem logo) e a casa + link digitados na criação.
 - Banca antiga sem casa mostra só "casa" e nenhum link. As variáveis antigas ainda são aceitas no `.env`, mas ignoradas. A coluna `bancas.foto` fica no banco sem uso (nada a migrar).
 
+## D-093 · Supabase grátis travando sob carga (02/12/2026)
+
+**Status:** Mitigação implementada; causa de fundo depende de plano pago.
+- **Sintoma:** "Serviço temporariamente indisponível" no site durante uma live (125 pedidos pendentes).
+- **Medido:** o banco em si estava ocioso (sem locks, 1–2 consultas ativas, 63 MB). As chamadas à API do Supabase oscilavam entre 0,3 s e mais de 25 s. O site desistia em 8 s e respondia 503. Os travamentos estão na camada do Supabase grátis (instância Nano, que também roda a API e o Auth), não nas consultas.
+- **Mitigação:** o servidor passa a esperar até 20 s (antes 8 s) por Supabase e Auth. É melhor demorar do que dar erro, e com D-091 repetir é seguro.
+- **Recomendado:** plano Pro do Supabase (instância Micro, mais memória e conexões). O projeto está em us-east-1; um projeto em São Paulo reduziria a latência, mas exige migrar os dados.
+
 ---
 
 ## Registro de mudanças
@@ -674,3 +682,4 @@ Testado na integração (sem token, outra origem, cross-site).
 | 29/10/2026 | Pix único por banca; fila andando com reserva de 20 s (D-090) |
 | 31/10/2026 | Desempenho com fila cheia; tentar de novo recupera o pedido (D-091) |
 | 02/12/2026 | Casa sempre digitada; foto única (D-092) |
+| 02/12/2026 | Espera de 20 s pelo Supabase sob carga (D-093) |
