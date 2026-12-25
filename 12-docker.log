@@ -1,0 +1,242 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.75kB 0.0s done
+#1 DONE 0.0s
+
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.1s done
+#4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+#4 DONE 0.2s
+
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:26.12.1-bookworm-slim
+#6 DONE 0.3s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 243B done
+#7 DONE 0.0s
+
+#8 [deps 1/5] FROM docker.io/library/node:26.12.1-bookworm-slim@sha256:88e480776c6149ff1d098cd304f44bf18057fb5d284a3329b78162d29821e28c
+#8 resolve docker.io/library/node:26.12.1-bookworm-slim@sha256:88e480776c6149ff1d098cd304f44bf18057fb5d284a3329b78162d29821e28c 0.0s done
+#8 ...
+
+#9 [internal] load build context
+#9 transferring context: 1.83MB 0.1s done
+#9 DONE 0.1s
+
+#8 [deps 1/5] FROM docker.io/library/node:26.12.1-bookworm-slim@sha256:88e480776c6149ff1d098cd304f44bf18057fb5d284a3329b78162d29821e28c
+#8 sha256:cda6f71c9f5031e5a92ae8b69ebfc15d5192d3faddc7e07e1819cd40576b5cc8 3.31kB / 3.31kB 0.0s done
+#8 sha256:2e537d67d8ec2eb5ae62e715dd6398b238dc802de9d03c6ff93500f28a5d6790 449B / 449B 0.0s done
+#8 sha256:dd40b3a1a7f769425648354dd97ae090711b48200a0cd33d2f9cc4e80dee3d59 32.51MB / 55.85MB 0.2s
+#8 sha256:dd40b3a1a7f769425648354dd97ae090711b48200a0cd33d2f9cc4e80dee3d59 55.85MB / 55.85MB 0.3s done
+#8 sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 28.25MB / 28.25MB 0.1s done
+#8 extracting sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc
+#8 extracting sha256:3c5439d0ae62993af4cc4e21b8c777297e81bc40e200d4633c85a3e0f977a3bc 0.8s done
+#8 DONE 1.0s
+
+#8 [deps 1/5] FROM docker.io/library/node:26.12.1-bookworm-slim@sha256:88e480776c6149ff1d098cd304f44bf18057fb5d284a3329b78162d29821e28c
+#8 extracting sha256:cda6f71c9f5031e5a92ae8b69ebfc15d5192d3faddc7e07e1819cd40576b5cc8 done
+#8 extracting sha256:dd40b3a1a7f769425648354dd97ae090711b48200a0cd33d2f9cc4e80dee3d59
+#8 extracting sha256:dd40b3a1a7f769425648354dd97ae090711b48200a0cd33d2f9cc4e80dee3d59 1.0s done
+#8 DONE 2.0s
+
+#8 [deps 1/5] FROM docker.io/library/node:26.12.1-bookworm-slim@sha256:88e480776c6149ff1d098cd304f44bf18057fb5d284a3329b78162d29821e28c
+#8 extracting sha256:2e537d67d8ec2eb5ae62e715dd6398b238dc802de9d03c6ff93500f28a5d6790 done
+#8 DONE 2.0s
+
+#10 [deps 2/5] WORKDIR /app
+#10 DONE 0.4s
+
+#11 [runtime 3/5] RUN groupadd --system --gid 10001 app  && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+#11 0.235 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+#11 DONE 0.4s
+
+#12 [deps 3/5] RUN npm install -g pnpm@12.15.0 && npm cache clean --force
+#12 1.862 
+#12 1.862 added 2 packages in 2s
+#12 1.863 npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+#12 1.863 npm warn install-scripts   pnpm@12.15.0 (preinstall: node install.js; postinstall: node install.js)
+#12 1.863 npm warn install-scripts
+#12 1.863 npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+#12 1.865 npm notice
+#12 1.865 npm notice New major version of npm available! 11.20.0 -> 12.2.3
+#12 1.865 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#12 1.865 npm notice To update run: npm install -g npm@12.2.3
+#12 1.865 npm notice
+#12 2.018 npm warn using --force Recommended protections disabled.
+#12 DONE 2.2s
+
+#13 [deps 4/5] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+#13 DONE 0.0s
+
+#14 [deps 5/5] RUN pnpm install --frozen-lockfile
+#14 0.195 ? Verifying lockfile against supply-chain policies (529 entries)...
+#14 0.276 Update available! 12.15.0 → 12.30.1.
+#14 0.276 Changelog: https://pnpm.io/v/12.30.1
+#14 0.276 To update, run: pnpm self-update
+#14 0.423 Packages are hard linked from the content-addressable store to the virtual store.
+#14 0.423   Content-addressable store is at: /pnpm/store/v11
+#14 0.423   Virtual store is at:             node_modules/.pnpm
+#14 1.202 Downloading @next/swc-linux-x64-gnu@16.4.3: 0.00 B/35.23 MB
+#14 1.305 Downloading @img/sharp-libvips-linux-x64@1.3.4: 0.00 B/8.21 MB
+#14 1.753 Downloading @rolldown/binding-linux-x64-gnu@1.6.0: 0.00 B/11.34 MB
+#14 1.778 Downloading next@16.4.3: 0.00 B/43.60 MB
+#14 2.456 ✓ Lockfile passes supply-chain policies (529 entries in 2.3s)
+#14 2.456 Lockfile is up to date, resolution step is skipped
+#14 3.509 Downloading next@16.4.3: 17.86 MB/43.60 MB
+#14 4.499 Packages: +398
+#14 4.499 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#14 4.525 Progress: resolved 398, reused 0, downloaded 398, added 398, done
+#14 4.585 
+#14 4.585 dependencies:
+#14 4.585 + @supabase/realtime-js 2.118.0
+#14 4.585 + next 16.4.3
+#14 4.585 + react 19.2.9
+#14 4.585 + react-dom 19.2.9
+#14 4.585 + sharp 0.35.5
+#14 4.585 + zod 4.6.7
+#14 4.585 
+#14 4.585 devDependencies:
+#14 4.585 + @axe-core/playwright 4.14.0
+#14 4.585 + @playwright/test 1.64.1
+#14 4.585 + @tailwindcss/postcss 4.3.3
+#14 4.585 + @types/node 26.6.5
+#14 4.585 + @types/react 19.3.0
+#14 4.585 + @types/react-dom 19.3.0
+#14 4.585 + eslint 9.39.5
+#14 4.585 + eslint-config-next 16.4.3
+#14 4.585 + postgres 3.4.9
+#14 4.585 + tailwindcss 4.3.3
+#14 4.585 + tsx 4.23.15
+#14 4.585 + typescript 6.0.3
+#14 4.585 + vitest 4.1.12
+#14 4.585 
+#14 4.591 Done in 4.4s using pnpm v12.15.0
+#14 DONE 6.3s
+
+#15 [build 1/2] COPY . .
+#15 DONE 0.3s
+
+#16 [build 2/2] RUN pnpm build
+#16 0.171 $ next build && node scripts/standalone.mjs
+#16 0.552 ▲ Next.js 16.4.3 (Turbopack)
+#16 0.585 ✓ Running next.config.ts took 32ms
+#16 0.601 
+#16 0.644   Creating an optimized production build ...
+#16 9.447 ✓ Compiled successfully in 8.8s
+#16 9.450   Running TypeScript ...
+#16 15.21   Finished TypeScript in 5.8s ...
+#16 15.21   Collecting page data using 3 workers ...
+#16 16.12   Generating static pages using 3 workers (0/61) ...
+#16 16.16   Generating static pages using 3 workers (15/61) 
+#16 16.21   Generating static pages using 3 workers (30/61) 
+#16 16.25   Generating static pages using 3 workers (45/61) 
+#16 16.33 ✓ Generating static pages using 3 workers (61/61) in 214ms
+#16 16.34   Finalizing page optimization ...
+#16 16.67 
+#16 16.67 Route (app)
+#16 16.67 ┌ ƒ /
+#16 16.67 ├ ƒ /_not-found
+#16 16.67 ├ ƒ /[slug]
+#16 16.67 ├ ƒ /api/bancas/pedido
+#16 16.67 ├ ƒ /api/interno/limpeza
+#16 16.67 ├ ƒ /api/painel/alertas/ciente
+#16 16.67 ├ ƒ /api/painel/auth/entrar
+#16 16.67 ├ ƒ /api/painel/auth/mfa/inscrever
+#16 16.67 ├ ƒ /api/painel/auth/mfa/verificar
+#16 16.67 ├ ƒ /api/painel/auth/sair
+#16 16.67 ├ ƒ /api/painel/bancas/apagar-historico
+#16 16.67 ├ ƒ /api/painel/bancas/criar
+#16 16.67 ├ ƒ /api/painel/bancas/editar
+#16 16.67 ├ ƒ /api/painel/bancas/encerrar
+#16 16.67 ├ ƒ /api/painel/bancas/status
+#16 16.67 ├ ƒ /api/painel/banidos/desbanir
+#16 16.67 ├ ƒ /api/painel/convites/aceitar
+#16 16.67 ├ ƒ /api/painel/convites/criar
+#16 16.67 ├ ƒ /api/painel/convites/revogar
+#16 16.67 ├ ƒ /api/painel/equipe/remover
+#16 16.67 ├ ƒ /api/painel/equipe/resetar-mfa
+#16 16.67 ├ ƒ /api/painel/fila
+#16 16.67 ├ ƒ /api/painel/modo-live
+#16 16.67 ├ ƒ /api/painel/pedidos/apagar-dados
+#16 16.67 ├ ƒ /api/painel/pedidos/assumir
+#16 16.67 ├ ƒ /api/painel/pedidos/banir
+#16 16.67 ├ ƒ /api/painel/pedidos/comprovante
+#16 16.67 ├ ƒ /api/painel/pedidos/copiar-pix
+#16 16.67 ├ ƒ /api/painel/pedidos/detalhe
+#16 16.67 ├ ƒ /api/painel/pedidos/forcar
+#16 16.67 ├ ƒ /api/painel/pedidos/liberar
+#16 16.67 ├ ƒ /api/painel/pedidos/mensagem
+#16 16.67 ├ ƒ /api/painel/pedidos/pagar
+#16 16.67 ├ ƒ /api/painel/pedidos/recusar
+#16 16.67 ├ ƒ /api/painel/pedidos/revelar
+#16 16.67 ├ ƒ /api/painel/realtime
+#16 16.67 ├ ƒ /api/painel/respostas
+#16 16.67 ├ ƒ /api/painel/respostas/remover
+#16 16.67 ├ ƒ /api/painel/respostas/salvar
+#16 16.67 ├ ƒ /api/painel/sessoes/revogar
+#16 16.67 ├ ƒ /api/pedido/comprovante
+#16 16.67 ├ ƒ /api/pedido/comprovante/ver
+#16 16.67 ├ ƒ /api/pedido/estado
+#16 16.67 ├ ƒ /api/pedido/mensagem
+#16 16.67 ├ ƒ /api/pedido/realtime
+#16 16.67 ├ ○ /apple-icon.png
+#16 16.67 ├ ○ /icon.png
+#16 16.67 ├ ƒ /painel
+#16 16.67 ├ ƒ /painel/auditoria
+#16 16.67 ├ ƒ /painel/bancas/[id]
+#16 16.67 ├ ƒ /painel/bancas/[id]/atendimento
+#16 16.67 ├ ƒ /painel/bancas/nova
+#16 16.67 ├ ƒ /painel/banidos
+#16 16.67 ├ ƒ /painel/convite
+#16 16.67 ├ ƒ /painel/diagnostico
+#16 16.67 ├ ƒ /painel/entrar
+#16 16.67 ├ ƒ /painel/equipe
+#16 16.67 ├ ƒ /painel/mfa
+#16 16.67 ├ ƒ /painel/respostas
+#16 16.67 ├ ƒ /painel/sessoes
+#16 16.67 ├ ƒ /pedido
+#16 16.67 └ ƒ /privacidade
+#16 16.67 
+#16 16.67 
+#16 16.67 ƒ Proxy (Middleware)
+#16 16.67 
+#16 16.67 ○  (Static)   prerendered as static content
+#16 16.67 ƒ  (Dynamic)  server-rendered on demand
+#16 16.67 
+#16 16.74 standalone pronto: .next/standalone (public e .next/static copiados)
+#16 DONE 16.8s
+
+#17 [runtime 4/5] COPY --from=build --chown=root:root /app/.next/standalone ./
+#17 DONE 0.3s
+
+#18 [runtime 5/5] RUN mkdir -p .next/cache && chown app:app .next/cache
+#18 DONE 0.2s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 1.5s done
+#19 exporting manifest sha256:254255244e0a91407370205aaf864770ae340295c04d137fa7b6823d50078e82 done
+#19 exporting config sha256:38ae337f621949c0126607577184bd1e342e6a9e5be1db02d34528b70a3cda77 done
+#19 exporting attestation manifest sha256:9a460df75cdb5014c9c632ea2a32ee950e45fd3e6fd71dc88270e394c406a0ba done
+#19 exporting manifest list sha256:7f87d72ae266438e089e6e57c5500387cde5210be502acbfe76c465eac2f99d2 done
+#19 naming to docker.io/library/bancas:ci done
+#19 unpacking to docker.io/library/bancas:ci
+#19 unpacking to docker.io/library/bancas:ci 0.5s done
+#19 DONE 2.1s
+usuário na imagem: 10001
+abafb87b027d19f19073943ccd2337bbfa756fc1f54b239bc1c80455a23dc01f
+curl: (7) Failed to connect to 127.0.0.1 port 3100 after 0 ms: Could not connect to server
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Frame-Options: DENY
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-po44wuK++Y
+bancas-ci
+tamanho da imagem: 413MB

@@ -1,0 +1,392 @@
+3.8.0
+WARN: auth.email.enable_signup is deprecated and will be removed in v4, use auth.email.enabled instead.
+WARN: auth.sms.enable_signup is deprecated and will be removed in v4, use auth.sms.enabled instead.
+2.8.1: Pulling from supabase/kong
+17.12.0.012: Pulling from supabase/postgres
+v16.8: Pulling from supabase/postgrest
+v1.31.3: Pulling from supabase/mailpit
+v2.194.4: Pulling from supabase/realtime
+v2.200.0: Pulling from supabase/gotrue
+v1.112.34: Pulling from supabase/storage-api
+814dd06d26c7: Pulling fs layer
+531e3bd93090: Pulling fs layer
+a70653f7a2d5: Pulling fs layer
+213ec9aee27d: Pulling fs layer
+22c30fe64936: Pulling fs layer
+5c5de31ae8e6: Pulling fs layer
+349c3f6dcfdc: Pulling fs layer
+c0c3b232e54c: Pulling fs layer
+cf254c3d6fd8: Pulling fs layer
+eecedf6a42ee: Pulling fs layer
+52917a7a2424: Pulling fs layer
+74c614fb2c68: Pulling fs layer
+ec610519904d: Pulling fs layer
+f8e42ef8fefc: Pulling fs layer
+1cc793c68a42: Pulling fs layer
+c87510f33767: Pulling fs layer
+ab90c7ef9b77: Pulling fs layer
+1c3c32c03729: Pulling fs layer
+3a1f12212051: Pulling fs layer
+39f20c9ebf26: Pulling fs layer
+2d95968397f8: Pulling fs layer
+05c80a5ee1a5: Pulling fs layer
+91c8f885758b: Pulling fs layer
+3adff7267715: Pulling fs layer
+4941248477ec: Pulling fs layer
+2065ced95a83: Pulling fs layer
+5a4662a7e898: Pulling fs layer
+1c57d554e8b1: Pulling fs layer
+ae2d3e910f4b: Pulling fs layer
+9098a0ba4f42: Pulling fs layer
+02ecc2b83ad7: Pulling fs layer
+ccca082192d1: Pulling fs layer
+3adff7267715: Download complete
+22c30fe64936: Download complete
+c87510f33767: Download complete
+2065ced95a83: Download complete
+1cc793c68a42: Download complete
+1c3c32c03729: Download complete
+3a1f12212051: Download complete
+4941248477ec: Download complete
+5c5de31ae8e6: Download complete
+2d95968397f8: Download complete
+05c80a5ee1a5: Download complete
+349c3f6dcfdc: Download complete
+cf254c3d6fd8: Download complete
+c0c3b232e54c: Download complete
+eecedf6a42ee: Download complete
+52917a7a2424: Download complete
+ec610519904d: Download complete
+91c8f885758b: Download complete
+213ec9aee27d: Download complete
+814dd06d26c7: Download complete
+a70653f7a2d5: Download complete
+ccca082192d1: Download complete
+39f20c9ebf26: Download complete
+02ecc2b83ad7: Download complete
+f8e42ef8fefc: Download complete
+5a4662a7e898: Download complete
+74c614fb2c68: Download complete
+1c57d554e8b1: Download complete
+6c11b30372ef: Pulling fs layer
+0a0b1cce89bf: Pulling fs layer
+ae2d3e910f4b: Download complete
+9098a0ba4f42: Download complete
+44136fa355b3: Already exists
+4f4fb700ef54: Pulling fs layer
+50974ed78401: Pulling fs layer
+40748add9f4f: Pulling fs layer
+a05e947ce695: Pulling fs layer
+1d0e4457709c: Pulling fs layer
+e8b6d73c675b: Pulling fs layer
+5f39ced9e35c: Pulling fs layer
+dcebe3202411: Pulling fs layer
+5c93e71e3a97: Pulling fs layer
+09a9fcdff9b5: Pulling fs layer
+86c070ec507e: Pulling fs layer
+885c8865c200: Pulling fs layer
+45448ecb32d8: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+6a18f11617ca: Pulling fs layer
+479c5cf1755a: Pulling fs layer
+0a0d730ca414: Pulling fs layer
+95d08b528a1b: Pulling fs layer
+6c11b30372ef: Download complete
+4f4fb700ef54: Already exists
+2f6472198157: Download complete
+533978bd47d5: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+6552301a1cc5: Pulling fs layer
+d896d3c412af: Pulling fs layer
+5fc3f04e9056: Pulling fs layer
+3abfd93147a0: Pulling fs layer
+35e217563eee: Pulling fs layer
+913b72dc4063: Pulling fs layer
+abbf9463cefb: Pulling fs layer
+f8a262a19bb4: Pulling fs layer
+55b6383cd133: Pulling fs layer
+be9d5fa3bcb5: Pulling fs layer
+40debf8c84b8: Pulling fs layer
+50974ed78401: Download complete
+e8b6d73c675b: Download complete
+dcebe3202411: Download complete
+885c8865c200: Download complete
+a05e947ce695: Download complete
+95d08b528a1b: Download complete
+5c93e71e3a97: Download complete
+213ec9aee27d: Pull complete
+45448ecb32d8: Download complete
+6a18f11617ca: Download complete
+cba66a0224fa: Pulling fs layer
+74c614fb2c68: Pull complete
+09a9fcdff9b5: Download complete
+531e3bd93090: Download complete
+da0a1c98e295: Download complete
+479c5cf1755a: Download complete
+abbf9463cefb: Download complete
+0a0b1cce89bf: Download complete
+55b6383cd133: Download complete
+be9d5fa3bcb5: Download complete
+40debf8c84b8: Download complete
+d896d3c412af: Download complete
+533978bd47d5: Download complete
+da0a1c98e295: Download complete
+35e217563eee: Download complete
+05ebad4a104d: Download complete
+44136fa355b3: Already exists
+a70653f7a2d5: Pull complete
+d3212a6aa992: Download complete
+44136fa355b3: Already exists
+2de2e27e7a6c: Download complete
+913b72dc4063: Download complete
+da0a1c98e295: Pull complete
+6a18f11617ca: Pull complete
+86c070ec507e: Download complete
+3abfd93147a0: Download complete
+479c5cf1755a: Pull complete
+5f39ced9e35c: Download complete
+0a0b1cce89bf: Pull complete
+f8e42ef8fefc: Pull complete
+c87510f33767: Pull complete
+6c11b30372ef: Pull complete
+cba66a0224fa: Download complete
+40748add9f4f: Download complete
+0a0d730ca414: Download complete
+cba66a0224fa: Pull complete
+Digest: sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d
+Status: Downloaded newer image for public.ecr.aws/supabase/mailpit:v1.31.3
+public.ecr.aws/supabase/mailpit:v1.31.3
+Digest: sha256:ffef8afee67c1496cf617f21720073295ea5cf8809e8b9b9c1adbb58853f68fe
+Status: Downloaded newer image for public.ecr.aws/supabase/postgrest:v16.8
+public.ecr.aws/supabase/postgrest:v16.8
+5fc3f04e9056: Download complete
+1d0e4457709c: Download complete
+6552301a1cc5: Download complete
+0a0d730ca414: Pull complete
+f8a262a19bb4: Download complete
+95d08b528a1b: Pull complete
+45448ecb32d8: Pull complete
+95d08b528a1b: Pull complete
+45448ecb32d8: Pull complete
+Digest: sha256:d802683e59043f37d2e08be01cdbdc496f0003d971b0baff6963060180cc601e
+Status: Downloaded newer image for public.ecr.aws/supabase/gotrue:v2.200.0
+public.ecr.aws/supabase/gotrue:v2.200.0
+40748add9f4f: Pull complete
+814dd06d26c7: Pull complete
+531e3bd93090: Pull complete
+Digest: sha256:1b53405d8680a09d6f44494b7990bf7da2ea43f84a258c59717d4539abf09f6d
+Status: Downloaded newer image for public.ecr.aws/supabase/kong:2.8.1
+public.ecr.aws/supabase/kong:2.8.1
+55b6383cd133: Pull complete
+6552301a1cc5: Pull complete
+ab90c7ef9b77: Download complete
+1d0e4457709c: Pull complete
+50974ed78401: Pull complete
+dcebe3202411: Pull complete
+5c93e71e3a97: Pull complete
+09a9fcdff9b5: Pull complete
+5f39ced9e35c: Pull complete
+e8b6d73c675b: Pull complete
+a05e947ce695: Pull complete
+f8a262a19bb4: Pull complete
+be9d5fa3bcb5: Pull complete
+40debf8c84b8: Pull complete
+d896d3c412af: Pull complete
+4f4fb700ef54: Pull complete
+885c8865c200: Pull complete
+86c070ec507e: Pull complete
+3abfd93147a0: Pull complete
+Digest: sha256:14595ce27a0dd54b514b485589fb898e376ca79dae927204738cd0a6764f3012
+Status: Downloaded newer image for public.ecr.aws/supabase/realtime:v2.194.4
+public.ecr.aws/supabase/realtime:v2.194.4
+35e217563eee: Pull complete
+5fc3f04e9056: Pull complete
+abbf9463cefb: Pull complete
+533978bd47d5: Pull complete
+913b72dc4063: Pull complete
+Digest: sha256:5a951027bf9999b78d88f27a4580bcbcfd3976e0191d9170fb210f7a80b658df
+Status: Downloaded newer image for public.ecr.aws/supabase/storage-api:v1.112.34
+public.ecr.aws/supabase/storage-api:v1.112.34
+1c3c32c03729: Pull complete
+3a1f12212051: Pull complete
+39f20c9ebf26: Pull complete
+ab90c7ef9b77: Pull complete
+4941248477ec: Pull complete
+5c5de31ae8e6: Pull complete
+2d95968397f8: Pull complete
+05c80a5ee1a5: Pull complete
+349c3f6dcfdc: Pull complete
+cf254c3d6fd8: Pull complete
+c0c3b232e54c: Pull complete
+91c8f885758b: Pull complete
+02ecc2b83ad7: Pull complete
+1c57d554e8b1: Pull complete
+ae2d3e910f4b: Pull complete
+9098a0ba4f42: Pull complete
+3adff7267715: Pull complete
+22c30fe64936: Pull complete
+2065ced95a83: Pull complete
+1cc793c68a42: Pull complete
+eecedf6a42ee: Pull complete
+52917a7a2424: Pull complete
+ec610519904d: Pull complete
+ccca082192d1: Pull complete
+5a4662a7e898: Pull complete
+error from registry: Rate exceeded
+Retrying after 4s: public.ecr.aws/supabase/postgres:17.12.0.012
+17.12.0.012: Pulling from supabase/postgres
+c87510f33767: Pulling fs layer
+ab90c7ef9b77: Pulling fs layer
+1c3c32c03729: Pulling fs layer
+1c57d554e8b1: Pulling fs layer
+74c614fb2c68: Pulling fs layer
+349c3f6dcfdc: Pulling fs layer
+f8e42ef8fefc: Pulling fs layer
+02ecc2b83ad7: Pulling fs layer
+1cc793c68a42: Pulling fs layer
+ccca082192d1: Pulling fs layer
+cf254c3d6fd8: Pulling fs layer
+52917a7a2424: Pulling fs layer
+5a4662a7e898: Pulling fs layer
+eecedf6a42ee: Pulling fs layer
+ec610519904d: Pulling fs layer
+3adff7267715: Pulling fs layer
+22c30fe64936: Pulling fs layer
+2065ced95a83: Pulling fs layer
+91c8f885758b: Pulling fs layer
+5c5de31ae8e6: Pulling fs layer
+4941248477ec: Pulling fs layer
+c0c3b232e54c: Pulling fs layer
+39f20c9ebf26: Pulling fs layer
+05c80a5ee1a5: Pulling fs layer
+3a1f12212051: Pulling fs layer
+ae2d3e910f4b: Pulling fs layer
+9098a0ba4f42: Pulling fs layer
+2d95968397f8: Pulling fs layer
+22c30fe64936: Download complete
+c0c3b232e54c: Download complete
+05c80a5ee1a5: Download complete
+5a4662a7e898: Download complete
+91c8f885758b: Download complete
+3a1f12212051: Download complete
+39f20c9ebf26: Download complete
+9098a0ba4f42: Download complete
+2d95968397f8: Download complete
+c87510f33767: Download complete
+02ecc2b83ad7: Download complete
+ec610519904d: Download complete
+2065ced95a83: Download complete
+5c5de31ae8e6: Download complete
+52917a7a2424: Download complete
+1c3c32c03729: Download complete
+349c3f6dcfdc: Download complete
+eecedf6a42ee: Download complete
+3adff7267715: Download complete
+ae2d3e910f4b: Download complete
+cf254c3d6fd8: Download complete
+1cc793c68a42: Download complete
+4941248477ec: Download complete
+ccca082192d1: Download complete
+44136fa355b3: Already exists
+f8e42ef8fefc: Download complete
+1c57d554e8b1: Download complete
+74c614fb2c68: Download complete
+7e7c3d3481f3: Download complete
+74c614fb2c68: Pull complete
+c87510f33767: Pull complete
+f8e42ef8fefc: Pull complete
+ab90c7ef9b77: Download complete
+1c3c32c03729: Pull complete
+ab90c7ef9b77: Pull complete
+c0c3b232e54c: Pull complete
+05c80a5ee1a5: Pull complete
+91c8f885758b: Pull complete
+3a1f12212051: Pull complete
+39f20c9ebf26: Pull complete
+9098a0ba4f42: Pull complete
+2d95968397f8: Pull complete
+5c5de31ae8e6: Pull complete
+349c3f6dcfdc: Pull complete
+ae2d3e910f4b: Pull complete
+cf254c3d6fd8: Pull complete
+4941248477ec: Pull complete
+1c57d554e8b1: Pull complete
+22c30fe64936: Pull complete
+5a4662a7e898: Pull complete
+02ecc2b83ad7: Pull complete
+22c30fe64936: Pull complete
+5a4662a7e898: Pull complete
+02ecc2b83ad7: Pull complete
+ec610519904d: Pull complete
+2065ced95a83: Pull complete
+52917a7a2424: Pull complete
+eecedf6a42ee: Pull complete
+3adff7267715: Pull complete
+1cc793c68a42: Pull complete
+ccca082192d1: Pull complete
+Digest: sha256:407e2a430da86b95e9bd135dc2fab113265a6074d9c64b20e4f098829c98f626
+Status: Downloaded newer image for public.ecr.aws/supabase/postgres:17.12.0.012
+public.ecr.aws/supabase/postgres:17.12.0.012
+Starting database...
+Initialising schema...
+Seeding globals from roles.sql...
+Applying migration 20261028000100_schemas_e_tipos.sql...
+Applying migration 20261028000200_tabelas.sql...
+Applying migration 20261028000300_auditoria.sql...
+Applying migration 20261028000400_rls_e_privilegios.sql...
+Applying migration 20261028000500_staff_auth.sql...
+Applying migration 20261028000600_bloqueio_cadastro_publico.sql...
+Applying migration 20261028000700_bancas_e_pedidos.sql...
+Applying migration 20261028000800_pedido_espectador_tempo_real.sql...
+Applying migration 20261028000900_painel_atendimento.sql...
+Applying migration 20261028001000_comprovantes_encerramento_retencao.sql...
+Applying migration 20261028001100_endurecimento.sql...
+Applying migration 20261028001200_fila_sem_teto.sql...
+Applying migration 20261028001300_exclusao_pelo_painel.sql...
+Applying migration 20261028001400_banca_atual.sql...
+Applying migration 20261028001500_prazo_10min_tela_encerrada.sql...
+Applying migration 20261028001600_casa_por_banca.sql...
+Applying migration 20261028001700_moderador_gerencia_bancas.sql...
+Applying migration 20261028001800_foto_sem_id_numero_historico.sql...
+Applying migration 20261028001900_pix_unico_por_banca.sql...
+Applying migration 20261028002000_desempenho_fila.sql...
+Starting containers...
+Waiting for health checks...
+Updating Storage bucket: comprovantes
+Started supabase local development setup.
+
+╭──────────────────────────────────╮
+│ 🔧 Development Tools             │
+├─────────┬────────────────────────┤
+│ Mailpit │ http://127.0.0.1:54324 │
+╰─────────┴────────────────────────╯
+
+╭─────────────────────────────────────────────────╮
+│ 🌐 APIs                                         │
+├─────────────┬───────────────────────────────────┤
+│ Project URL │ http://127.0.0.1:54321            │
+│ REST        │ http://127.0.0.1:54321/rest/v1    │
+│ GraphQL     │ http://127.0.0.1:54321/graphql/v1 │
+╰─────────────┴───────────────────────────────────╯
+
+╭───────────────────────────────────────────────────────────────╮
+│ ⛁ Database                                                    │
+├─────┬─────────────────────────────────────────────────────────┤
+│ URL │ postgresql://postgres:postgres@127.0.0.1:54322/postgres │
+╰─────┴─────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────────────────────────────────────╮
+├─────────────┬────────────────────────────────────────────────┤
+│ Publishable │ sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH │
+╰─────────────┴────────────────────────────────────────────────╯
+
+╭───────────────────────────────────────────────────────────────────────────────╮
+│ 📦 Storage (S3)                                                               │
+├────────────┬──────────────────────────────────────────────────────────────────┤
+│ URL        │ http://127.0.0.1:54321/storage/v1/s3                             │
+│ Region     │ local                                                            │
+╰────────────┴──────────────────────────────────────────────────────────────────╯
+Local dev security notice
+All services bind to 0.0.0.0 (network-accessible, not just localhost)
+Studio, pgMeta (/pg/*), and analytics have no authentication
+
