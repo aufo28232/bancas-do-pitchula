@@ -323,7 +323,7 @@ jobs:
         run: set -o pipefail; pnpm test 2>&1 | tee "$LOGS/v03-test.log"
 
       - name: test:db (pgTAP) contra o kit
-        run: set -o pipefail; supabase test db --db-url "$DB_URL" 2>&1 | tee "$LOGS/v04-test-db.log"
+        run: set -o pipefail; supabase test db --db-url "$DB_URL" --yes 2>&1 | tee "$LOGS/v04-test-db.log"
 
       - name: pnpm build
         run: set -o pipefail; pnpm build 2>&1 | tail -20 | tee "$LOGS/v05-build.log"
