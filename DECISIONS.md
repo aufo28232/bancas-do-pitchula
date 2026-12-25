@@ -713,3 +713,4 @@ Testado na integração (sem token, outra origem, cross-site).
 | 02/12/2026 | Casa sempre digitada; foto única (D-092) |
 | 02/12/2026 | Espera de 20 s pelo Supabase sob carga (D-093) |
 | 25/12/2026 | Supabase na própria VPS: kit, migração e backup (D-094) |
+| 25/12/2026 | vite >=8.3.7 via override do pnpm (GHSA-p4f5-76q4-ffq7, só ferramenta de teste) |

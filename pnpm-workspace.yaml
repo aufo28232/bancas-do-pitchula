@@ -12,5 +12,8 @@ allowBuilds:
 # Correções de segurança em dependências indiretas (D-092).
 # cross-spawn < 7.1.0: injeção de comando no Windows (GHSA-ghv9-86vm-4v8m). Só chega
 # pelo eslint (ferramenta de desenvolvimento), mas a versão corrigida é compatível.
+# vite 8.3.0–8.3.6: servidor de desenvolvimento exposto permite execução remota
+# (GHSA-p4f5-76q4-ffq7). Só chega pelo vitest (testes), nunca na imagem de produção.
 overrides:
   cross-spawn: ">=7.1.0 <8.0.0"
+  vite: ">=8.3.7 <9.0.0"
