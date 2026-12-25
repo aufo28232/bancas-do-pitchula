@@ -28,8 +28,20 @@ beforeAll(async () => {
   codigo = /\/([a-z0-9]{8}-[0-9]{4})-banca$/.exec(String(r.dados.link))?.[1] ?? "";
 });
 
-afterEach(() => {
+/** Derruba o Supabase para o servidor: a URL pública e a interna (D-094), se houver. */
+function supabaseFora(): void {
+  process.env.SUPABASE_URL = ENDERECO_FECHADO;
+  if (original.SUPABASE_URL_INTERNA) process.env.SUPABASE_URL_INTERNA = ENDERECO_FECHADO;
+}
+
+function supabaseDeVolta(): void {
   process.env.SUPABASE_URL = original.SUPABASE_URL;
+  if (original.SUPABASE_URL_INTERNA === undefined) delete process.env.SUPABASE_URL_INTERNA;
+  else process.env.SUPABASE_URL_INTERNA = original.SUPABASE_URL_INTERNA;
+}
+
+afterEach(() => {
+  supabaseDeVolta();
   process.env.TURNSTILE_VERIFY_URL = original.TURNSTILE_VERIFY_URL;
   if (original.TURNSTILE_VERIFY_URL === undefined) delete process.env.TURNSTILE_VERIFY_URL;
 });
@@ -71,7 +83,7 @@ describe("dependências fora do ar", () => {
   });
 
   it("Supabase fora: login e página do pedido respondem 503 genérico", async () => {
-    process.env.SUPABASE_URL = ENDERECO_FECHADO;
+    supabaseFora();
     const login = await new Navegador().post(postEntrar, { email: "alguem@teste.local", senha: "uma-senha-qualquer", turnstile: TURNSTILE_TESTE });
     expect(login.status).toBe(503);
     semDetalhes(login.dados);
@@ -85,13 +97,13 @@ describe("dependências fora do ar", () => {
 
   it("Supabase fora na criação do pedido: 503, nada gravado e nenhuma sessão no navegador", async () => {
     const antes = await contarPedidos();
-    process.env.SUPABASE_URL = ENDERECO_FECHADO;
+    supabaseFora();
     const nav = new Navegador();
     const r = await nav.post(postCriarPedido, pedido());
     expect(r.status).toBe(503);
     semDetalhes(r.dados);
     expect(nav.cookies.has("__Host-bp_ped")).toBe(false);
-    process.env.SUPABASE_URL = original.SUPABASE_URL;
+    supabaseDeVolta();
     expect(await contarPedidos()).toBe(antes);
   });
 });
