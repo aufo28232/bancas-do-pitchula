@@ -179,7 +179,9 @@ services:
       CLUSTER_STRATEGIES: ""
       RLIMIT_NOFILE: "10000"
       APP_NAME: realtime
-      SEED_SELF_HOST: "true"
+      # Na 1ª subida cria o "tenant". Depois o instalador grava REALTIME_SEED=false:
+      # com true, cada reinício recria o tenant e perde os ajustes (canais privados, limites).
+      SEED_SELF_HOST: ${REALTIME_SEED:-true}
       RUN_JANITOR: "true"
       DISABLE_HEALTHCHECK_LOGGING: "true"
     volumes:

@@ -58,11 +58,17 @@ begin
 end;
 $$;
 SQL
-sb restart realtime >/dev/null
+# A partir daqui o Realtime lê o tenant do banco (não recria a cada reinício).
+gravar_env "$ENV_SB" REALTIME_SEED false
+sb up -d realtime
 esperar "tempo real (de novo)" 180 realtime_pronto
+consulta_verdadeira "select private_only from _realtime.tenants where external_id = 'realtime-dev'" \
+  || { echo "Erro: o tempo real não ficou só com canais privados."; exit 1; }
 
 echo "== 6/7 Estrutura do banco (migrations do repositório)"
 bash "$AQUI_SB/aplicar-migrations.sh"
+rest_pronto() { sb exec -T rest postgrest --ready; }
+esperar "API (rest) carregar a estrutura nova" 180 rest_pronto
 consulta_verdadeira "select exists (select 1 from storage.buckets where id = 'comprovantes' and not public)" \
   || { echo "Erro: o bucket privado 'comprovantes' não foi criado."; exit 1; }
 
@@ -75,12 +81,13 @@ if [ "${#segredo}" -lt 32 ]; then
 fi
 site="$(ler_env "$ENV_SB" SITE_URL)"
 url_limpeza="${site%/}/api/interno/limpeza"
-psql_pg <<SQL
+psql_pg -o /dev/null <<SQL
 select vault.create_secret(\$v\$${url_limpeza}\$v\$, 'limpeza_url') where not exists (select 1 from vault.secrets where name = 'limpeza_url');
 select vault.update_secret(id, \$v\$${url_limpeza}\$v\$) from vault.secrets where name = 'limpeza_url';
 select vault.create_secret(\$v\$${segredo}\$v\$, 'limpeza_segredo') where not exists (select 1 from vault.secrets where name = 'limpeza_segredo');
 select vault.update_secret(id, \$v\$${segredo}\$v\$) from vault.secrets where name = 'limpeza_segredo';
 SQL
+echo "• Vault: limpeza_url e limpeza_segredo gravados."
 unset segredo
 
 echo "== 7/7 Teste rápido pelo gateway e backup diário"
