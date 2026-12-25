@@ -1,0 +1,120 @@
+== 1/7 Conferindo a VPS
+== 2/7 Chaves
+• Chaves novas geradas em /home/runner/work/_temp/supabase.env (permissão 600). Endereço público da API: http://localhost:8000
+== 3/7 Baixando as imagens e subindo os serviços (a primeira vez leva alguns minutos)
+ Image envoyproxy/envoy:v1.39.6 Pulling 
+ Image supabase/postgres:17.6.1.136 Pulling 
+ Image supabase/gotrue:v2.200.0 Pulling 
+ Image supabase/realtime:v2.190.20 Pulling 
+ Image postgrest/postgrest:v14.18 Pulling 
+ Image supabase/storage-api:v1.112.8 Pulling 
+ Image postgrest/postgrest:v14.18 Pulled 
+ Image supabase/gotrue:v2.200.0 Pulled 
+ Image envoyproxy/envoy:v1.39.6 Pulled 
+ Image supabase/realtime:v2.190.20 Pulled 
+ Image supabase/storage-api:v1.112.8 Pulled 
+ Image supabase/postgres:17.6.1.136 Pulled 
+ Network supabase_default Creating 
+ Network supabase_default Created 
+ Volume supabase_db-config Creating 
+ Volume supabase_db-config Created 
+ Container supabase-db-1 Creating 
+ Container supabase-db-1 Created 
+ Container realtime-dev.supabase-realtime Creating 
+ Container supabase-rest-1 Creating 
+ Container supabase-auth-1 Creating 
+ Container supabase-rest-1 Created 
+ Container supabase-storage-1 Creating 
+ Container supabase-auth-1 Created 
+ Container realtime-dev.supabase-realtime Created 
+ Container supabase-storage-1 Created 
+ Container supabase-api-gw-1 Creating 
+ Container supabase-api-gw-1 Created 
+ Container supabase-db-1 Starting 
+ Container supabase-db-1 Started 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Healthy 
+ Container supabase-rest-1 Starting 
+ Container supabase-db-1 Healthy 
+ Container supabase-auth-1 Starting 
+ Container supabase-db-1 Healthy 
+ Container realtime-dev.supabase-realtime Starting 
+ Container realtime-dev.supabase-realtime Started 
+ Container supabase-rest-1 Started 
+ Container supabase-db-1 Waiting 
+ Container supabase-auth-1 Started 
+ Container supabase-db-1 Healthy 
+ Container supabase-storage-1 Starting 
+ Container supabase-storage-1 Started 
+ Container supabase-storage-1 Waiting 
+ Container supabase-auth-1 Waiting 
+ Container supabase-auth-1 Healthy 
+ Container supabase-storage-1 Healthy 
+ Container supabase-api-gw-1 Starting 
+ Container supabase-api-gw-1 Started 
+== 4/7 Esperando cada serviço ficar pronto
+  aguardando banco ok
+  aguardando login (auth) ok
+  aguardando arquivos (storage) ok
+  aguardando tempo real ok
+  aguardando gateway..... ok
+== 5/7 Tempo real: só canais privados e limites para fila cheia
+ Container supabase-db-1 Running 
+ Container realtime-dev.supabase-realtime Recreate 
+ Container realtime-dev.supabase-realtime Recreated 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Healthy 
+ Container realtime-dev.supabase-realtime Starting 
+ Container realtime-dev.supabase-realtime Started 
+  aguardando tempo real (de novo) ok
+== 6/7 Estrutura do banco (migrations do repositório)
+  → 20261028000100_schemas_e_tipos
+  → 20261028000200_tabelas
+  → 20261028000300_auditoria
+  → 20261028000400_rls_e_privilegios
+  → 20261028000500_staff_auth
+  → 20261028000600_bloqueio_cadastro_publico
+  → 20261028000700_bancas_e_pedidos
+  → 20261028000800_pedido_espectador_tempo_real
+  → 20261028000900_painel_atendimento
+  → 20261028001000_comprovantes_encerramento_retencao
+psql:<stdin>:627: NOTICE:  extension "pg_cron" already exists, skipping
+  → 20261028001100_endurecimento
+  → 20261028001200_fila_sem_teto
+  → 20261028001300_exclusao_pelo_painel
+  → 20261028001400_banca_atual
+  → 20261028001500_prazo_10min_tela_encerrada
+  → 20261028001600_casa_por_banca
+  → 20261028001700_moderador_gerencia_bancas
+  → 20261028001800_foto_sem_id_numero_historico
+  → 20261028001900_pix_unico_por_banca
+  → 20261028002000_desempenho_fila
+• 20 migration(s) aplicada(s).
+  aguardando API (rest) carregar a estrutura nova... ok
+• LIMPEZA_SECRET criado em /home/runner/work/_temp/bancas.env (vale quando o site reiniciar).
+• Vault: limpeza_url e limpeza_segredo gravados.
+== 7/7 Teste rápido pelo gateway e backup diário
+  ok    auth no ar
+  ok    auth: login anônimo ligado, com captcha
+  ok    gateway recusa chamada sem apikey
+  ok    rest: função pública responde (service role)
+  ok    rest: tabelas fora da API
+  ok    storage: bucket comprovantes privado
+  ok    tempo real: conecta e recusa canal público
+Tudo certo no Supabase da VPS.
+
+Pronto: o Supabase da VPS está no ar, VAZIO, e o site ainda usa o da nuvem.
+Próximo passo (num dia sem live): bash deploy/supabase/migrar-da-nuvem.sh
+
+real	1m21.105s
+user	0m3.128s
+sys	0m1.947s
+SERVICE    STATUS
+realtime   Up 16 seconds (healthy)
+api-gw     Up 31 seconds (healthy)
+auth       Up 38 seconds (healthy)
+db         Up 44 seconds (healthy)
+rest       Up 38 seconds (healthy)
+storage    Up 37 seconds (healthy)

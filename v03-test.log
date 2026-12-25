@@ -1,0 +1,275 @@
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/bancas-do-pitchula/bancas-do-pitchula[39m
+
+{"ts":"2026-12-25T23:35:13.147Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":403,"motivo":"csrf_token","requestId":"eed32e8b-23e0-44cd-8f5f-94afe17baf08"}
+{"ts":"2026-12-25T23:35:13.148Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":403,"motivo":"csrf_origem","requestId":"6a0e0c82-942a-4d63-a70c-1dfb09f75263"}
+{"ts":"2026-12-25T23:35:13.149Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":403,"motivo":"csrf_fetch_site","requestId":"a233f06c-23c0-42da-b60d-485de026932a"}
+{"ts":"2026-12-25T23:35:13.283Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"c8d153b9-6a2c-4463-af35-bfe68151131b","duracaoMs":133}
+{"ts":"2026-12-25T23:35:13.372Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"883b0118-9778-46e9-8b70-52faa6deb5e1","duracaoMs":84}
+{"ts":"2026-12-25T23:35:13.403Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"f88a90d5-4e5f-4513-9422-1ae6021a1099","duracaoMs":30}
+{"ts":"2026-12-25T23:35:13.429Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"1b43def0-5b18-4954-80d0-c0544f991fa7","duracaoMs":24}
+{"ts":"2026-12-25T23:35:13.519Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"a7c1a520-93d0-4f12-9739-86567135ecdf","duracaoMs":84}
+{"ts":"2026-12-25T23:35:13.676Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":401,"motivo":"nao_staff","requestId":"d4e28549-7728-410d-b7a0-ec445c1ae170"}
+{"ts":"2026-12-25T23:35:13.756Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":401,"motivo":"credenciais","requestId":"0c01a946-a50c-45f6-b64e-8c1cbe8e5e00"}
+{"ts":"2026-12-25T23:35:13.911Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":401,"motivo":"credenciais","requestId":"7cd8dbe3-b8eb-4227-80b8-8b469151cba1"}
+{"ts":"2026-12-25T23:35:13.989Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":401,"motivo":"credenciais","requestId":"9b129125-3901-4e3c-88e3-54c5d2f38493"}
+{"ts":"2026-12-25T23:35:14.067Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":401,"motivo":"credenciais","requestId":"e0ee76db-0555-449f-8b88-39b903a7a29c"}
+{"ts":"2026-12-25T23:35:14.145Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":401,"motivo":"credenciais","requestId":"3a4f608d-2fd6-4370-a1c9-b46d3a486c50"}
+{"ts":"2026-12-25T23:35:14.226Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":401,"motivo":"credenciais","requestId":"68c47289-2652-4d30-b15b-5d3ad6d7f39b"}
+{"ts":"2026-12-25T23:35:14.230Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":429,"motivo":"bloqueado","requestId":"02db0a29-74cf-4898-b2e4-d977fad02d2b"}
+{"ts":"2026-12-25T23:35:14.233Z","nivel":"warn","evento":"recusada","rota":"painel/entrar","status":429,"motivo":"bloqueado","requestId":"65f1f45d-82da-4b0a-8d08-e4ac2873cb28"}
+{"ts":"2026-12-25T23:35:14.236Z","nivel":"error","evento":"dependencia_fora","rota":"painel/entrar","dependencia":"redis","requestId":"c96fddb9-cd7b-4d7a-848f-b905e33793bf"}
+{"ts":"2026-12-25T23:35:14.246Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"52d7bc49-d9b3-4cc4-8eed-b9a47ab3256d","duracaoMs":9}
+{"ts":"2026-12-25T23:35:14.392Z","nivel":"info","evento":"requisicao","rota":"painel/convites/aceitar","status":201,"requestId":"3aa70b74-73ba-46ab-9a2a-c2a532bdc250","duracaoMs":144}
+{"ts":"2026-12-25T23:35:14.409Z","nivel":"warn","evento":"recusada","rota":"painel/convites/aceitar","status":400,"motivo":"convite_invalido","requestId":"08940582-c7e2-4dea-915a-b3b7397db8ee"}
+{"ts":"2026-12-25T23:35:14.427Z","nivel":"warn","evento":"recusada","rota":"painel/convites/aceitar","status":400,"motivo":"convite_invalido","requestId":"7844356c-6cfe-491b-8ce2-cbb6f38884c3"}
+{"ts":"2026-12-25T23:35:14.435Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"00c9e325-e22e-43ff-a821-ddc6b4750b5a","duracaoMs":8}
+{"ts":"2026-12-25T23:35:14.445Z","nivel":"info","evento":"requisicao","rota":"painel/convites/revogar","status":200,"requestId":"d43eacdf-77e0-43c3-aded-eb5ff568990a","duracaoMs":10}
+{"ts":"2026-12-25T23:35:14.462Z","nivel":"warn","evento":"recusada","rota":"painel/convites/aceitar","status":400,"motivo":"convite_invalido","requestId":"bb74ffed-8656-4e81-91f6-a998efa54af9"}
+{"ts":"2026-12-25T23:35:14.472Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"41eb3a5e-2631-4364-9d2d-3926e9cc3819","duracaoMs":9}
+{"ts":"2026-12-25T23:35:14.574Z","nivel":"warn","evento":"recusada","rota":"painel/convites/aceitar","status":400,"motivo":"senha_vazada","requestId":"75b5cdd0-127d-4124-9bee-51cd895c73bf"}
+{"ts":"2026-12-25T23:35:14.588Z","nivel":"warn","evento":"recusada","rota":"painel/convites/aceitar","status":400,"motivo":"senha_curta","requestId":"b6036596-eb2a-4ca8-9437-7513554d4524"}
+{"ts":"2026-12-25T23:35:14.606Z","nivel":"warn","evento":"hibp_falhou","motivo":"TypeError","tentativas":1}
+{"ts":"2026-12-25T23:35:15.007Z","nivel":"warn","evento":"hibp_falhou","motivo":"TypeError","tentativas":2}
+{"ts":"2026-12-25T23:35:15.007Z","nivel":"error","evento":"dependencia_fora","rota":"painel/convites/aceitar","dependencia":"hibp","requestId":"1c245ec6-2daa-4462-8efe-0f87de01f36a"}
+{"ts":"2026-12-25T23:35:15.017Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"8d1dbe2b-3574-4c40-bb42-e2f0c8cded5d","duracaoMs":8}
+{"ts":"2026-12-25T23:35:15.030Z","nivel":"warn","evento":"recusada","rota":"painel/convites/aceitar","status":400,"motivo":"turnstile","requestId":"890368a2-8de6-460f-ae1e-69a748411075"}
+{"ts":"2026-12-25T23:35:15.038Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"3fcc06ee-1ea6-4b5f-a55c-9b37e4f0b952","duracaoMs":7}
+{"ts":"2026-12-25T23:35:15.152Z","nivel":"info","evento":"requisicao","rota":"painel/convites/aceitar","status":201,"requestId":"465235d1-376d-432c-96cc-4b27b961d419","duracaoMs":114}
+{"ts":"2026-12-25T23:35:15.235Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"f51af4b2-69ca-451d-a21b-456a50f3e489","duracaoMs":82}
+{"ts":"2026-12-25T23:35:15.261Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"bfd60d12-15c8-44e9-b02c-5407a5a280d4","duracaoMs":25}
+{"ts":"2026-12-25T23:35:15.283Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"2c5a40f5-29a7-4c61-9129-0cc366f3d695","duracaoMs":21}
+{"ts":"2026-12-25T23:35:15.288Z","nivel":"warn","evento":"recusada","rota":"painel/convites/criar","status":403,"motivo":"nao_owner","requestId":"a7cb90f0-802b-4fda-b5dd-ef3a68ead9ca"}
+{"ts":"2026-12-25T23:35:15.291Z","nivel":"warn","evento":"recusada","rota":"painel/equipe/remover","status":403,"motivo":"nao_owner","requestId":"d07683e1-9182-4aed-8aac-7112e91b800e"}
+{"ts":"2026-12-25T23:35:15.293Z","nivel":"warn","evento":"recusada","rota":"painel/equipe/resetar-mfa","status":403,"motivo":"nao_owner","requestId":"dc05f812-aad0-4b2c-bde6-06fa40ecc35f"}
+{"ts":"2026-12-25T23:35:15.375Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"39d40e7a-428a-44cf-a2ba-4b2499321c80","duracaoMs":82}
+{"ts":"2026-12-25T23:35:15.395Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"1b2fa50f-c9e8-4c67-8f82-a37c7a2bdf9e","duracaoMs":17}
+{"ts":"2026-12-25T23:35:15.404Z","nivel":"info","evento":"requisicao","rota":"painel/sessoes/revogar","status":200,"requestId":"66faaaa9-d291-432f-aced-80a90e3a823f","duracaoMs":9}
+{"ts":"2026-12-25T23:35:15.416Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"97fae6df-314f-423e-a658-2f80a5d6bd0f","duracaoMs":7}
+{"ts":"2026-12-25T23:35:15.595Z","nivel":"info","evento":"requisicao","rota":"painel/convites/aceitar","status":201,"requestId":"6be05770-cf11-426f-9c4d-b4620b471aed","duracaoMs":178}
+{"ts":"2026-12-25T23:35:15.677Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"eef02fe2-188c-4e37-af24-37985a504ff7","duracaoMs":81}
+{"ts":"2026-12-25T23:35:15.701Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"abf57345-022d-47ca-85f7-b663aa131b6f","duracaoMs":23}
+{"ts":"2026-12-25T23:35:15.721Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"cda5f995-5e81-4222-a22c-2c7c28198201","duracaoMs":19}
+{"ts":"2026-12-25T23:35:15.734Z","nivel":"info","evento":"requisicao","rota":"painel/equipe/resetar-mfa","status":200,"requestId":"737c468a-b747-4935-b22e-5dca8c6e21ba","duracaoMs":13}
+{"ts":"2026-12-25T23:35:15.760Z","nivel":"info","evento":"requisicao","rota":"painel/equipe/remover","status":200,"requestId":"e93685af-eedb-472c-9428-f5b58ded01bd","duracaoMs":22}
+{"ts":"2026-12-25T23:35:15.764Z","nivel":"warn","evento":"recusada","rota":"painel/sessoes/revogar","status":401,"motivo":"sessao_invalida","requestId":"4136409a-463b-41eb-9fa2-54dfff1927b0"}
+{"ts":"2026-12-25T23:35:15.866Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"822c403a-ef26-4527-8762-b09201724bfe","duracaoMs":102}
+{"ts":"2026-12-25T23:35:15.889Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"22974564-ef70-489d-b15e-0fd2f4659436","duracaoMs":20}
+{"ts":"2026-12-25T23:35:15.896Z","nivel":"info","evento":"requisicao","rota":"painel/sair","status":200,"requestId":"f78059ca-4722-4b26-8c13-8bcbe736d861","duracaoMs":7}
+ [32m✓[39m src/lib/server/painel/painel.int.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 3375[2mms[22m[39m
+     [33m[2m✓[22m[39m bloqueio progressivo: 5 senhas erradas bloqueiam até a senha certa [33m 475[2mms[22m[39m
+     [33m[2m✓[22m[39m senha vazada (HIBP) é recusada; HIBP fora do ar também recusa (falha fechada) [33m 546[2mms[22m[39m
+     [33m[2m✓[22m[39m reset de MFA apaga o autenticador e derruba as sessões do moderador [33m 329[2mms[22m[39m
+{"ts":"2026-12-25T23:35:16.707Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"c93d4b83-09bc-4ce6-ae15-681b360bfca5","duracaoMs":98}
+{"ts":"2026-12-25T23:35:16.737Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"be90e235-9a7c-4e20-b9d2-5a422bd0a6d3","duracaoMs":29}
+{"ts":"2026-12-25T23:35:16.758Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"aa374a4e-e32b-4cda-aec9-41f962d9c8e0","duracaoMs":20}
+{"ts":"2026-12-25T23:35:16.771Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"38bdd624-69a8-4c7c-ac4d-d39dc58cca20","duracaoMs":11}
+{"ts":"2026-12-25T23:35:16.776Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"8c8d6913-e6cf-4a08-8653-1cb3d9555b5d","duracaoMs":5}
+{"ts":"2026-12-25T23:35:16.781Z","nivel":"warn","evento":"recusada","rota":"painel/bancas/criar","status":400,"motivo":"teto","requestId":"32ea3910-63b3-4065-a6e6-2cd0d3ef1dc7"}
+{"ts":"2026-12-25T23:35:16.785Z","nivel":"warn","evento":"recusada","rota":"painel/bancas/criar","status":400,"motivo":"por_pessoa_zero","requestId":"bfdc2351-07a7-4dd7-bf79-15dd61406855"}
+{"ts":"2026-12-25T23:35:16.792Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"cfc6ed23-cda8-44ce-a8d1-a8a7ebc120d9","duracaoMs":7}
+{"ts":"2026-12-25T23:35:16.832Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"a593990b-f0c9-4882-a92e-df08fa4efd30","duracaoMs":39}
+{"ts":"2026-12-25T23:35:17.966Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"0599accf-ca6d-49ca-99c8-1233f4a970e9","duracaoMs":32}
+{"ts":"2026-12-25T23:35:19.112Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"bloqueado","requestId":"a5ce3ad1-a9b8-4479-8f6c-931e291c3cae"}
+{"ts":"2026-12-25T23:35:19.113Z","nivel":"warn","evento":"recusada","rota":"painel/bancas/criar","status":400,"motivo":"validacao","requestId":"45255130-736a-483c-8b5a-f8fd2cad1969"}
+{"ts":"2026-12-25T23:35:19.114Z","nivel":"warn","evento":"recusada","rota":"painel/bancas/criar","status":400,"motivo":"validacao","requestId":"c026fc0b-26df-4668-aca1-c34500793031"}
+{"ts":"2026-12-25T23:35:19.115Z","nivel":"warn","evento":"recusada","rota":"painel/bancas/criar","status":400,"motivo":"validacao","requestId":"818eda43-aa44-43c6-b277-15b08db0a21c"}
+{"ts":"2026-12-25T23:35:19.122Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"93e3a47b-3196-4c3c-945f-6ba9bd3c939f","duracaoMs":7}
+{"ts":"2026-12-25T23:35:19.132Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"3078228f-9543-4de4-9dd2-222355291e96","duracaoMs":6}
+{"ts":"2026-12-25T23:35:19.165Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"a94300e9-7e46-428a-9faa-21487bb98c0a","duracaoMs":32}
+{"ts":"2026-12-25T23:35:19.195Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"bloqueado","requestId":"1f203ce0-a4c0-4310-9571-6138a102cbe9"}
+{"ts":"2026-12-25T23:35:20.349Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"bloqueado","requestId":"a7e47f4f-8540-48dc-a92c-a5390d22ca67"}
+{"ts":"2026-12-25T23:35:21.480Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"bloqueado","requestId":"eede4cbe-0bad-43c5-a1e9-c4c461b2bda9"}
+{"ts":"2026-12-25T23:35:21.556Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"bloqueado","requestId":"6ecaf0a8-f0e1-4103-9dd8-d33816b6bd54"}
+{"ts":"2026-12-25T23:35:21.566Z","nivel":"warn","evento":"recusada","rota":"painel/bancas/editar","status":409,"motivo":"travado","requestId":"21d677a3-1fe7-4e2b-9fcc-0e5d6baff4a6"}
+{"ts":"2026-12-25T23:35:21.573Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/editar","status":200,"requestId":"237692c9-c378-4576-ac66-d8a41b810394","duracaoMs":7}
+{"ts":"2026-12-25T23:35:21.577Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":400,"motivo":"validacao","requestId":"1dfe964c-9b83-4d4d-b59c-9ca8e663b02b"}
+{"ts":"2026-12-25T23:35:21.578Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":403,"motivo":"csrf_token","requestId":"a0898213-8205-4a0b-9493-2bed3122032f"}
+{"ts":"2026-12-25T23:35:21.580Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":400,"motivo":"validacao","requestId":"48c3571c-ca9f-4d68-bb5a-230cef9c8533"}
+{"ts":"2026-12-25T23:35:21.583Z","nivel":"error","evento":"dependencia_fora","rota":"bancas/pedido","dependencia":"redis","requestId":"6c560a27-93e2-4d2e-8ce5-846729f4f527"}
+{"ts":"2026-12-25T23:35:21.842Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"17830b00-dace-4492-96e9-0b98da735c1a","duracaoMs":8}
+{"ts":"2026-12-25T23:35:21.871Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"561594d8-b5b5-4d70-9f5f-a6bc8bf10375","duracaoMs":29}
+{"ts":"2026-12-25T23:35:23.048Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"19f0bab2-be6c-410c-af45-5366091e07e2","duracaoMs":76}
+{"ts":"2026-12-25T23:35:23.055Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"67b32c68-7e78-4344-a340-4926e2fd7b12","duracaoMs":7}
+{"ts":"2026-12-25T23:35:23.079Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/status","status":200,"requestId":"8f801fa4-5577-4786-84a6-0efc0ef1317b","duracaoMs":24}
+{"ts":"2026-12-25T23:35:23.106Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"indisponivel","requestId":"68e74303-c582-40ba-87e0-a713305e7986"}
+{"ts":"2026-12-25T23:35:23.114Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/status","status":200,"requestId":"93391e65-ee30-4856-be45-83879cf6e5d9","duracaoMs":8}
+{"ts":"2026-12-25T23:35:23.225Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"8d6af29b-9c73-472f-a140-ce1511edb7f1","duracaoMs":111}
+{"ts":"2026-12-25T23:35:23.231Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"da405ea0-ac68-4d52-8a94-be7f4ea82702","duracaoMs":6}
+{"ts":"2026-12-25T23:35:23.265Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"15434746-2210-4bed-bdf9-a75581a61a47","duracaoMs":33}
+{"ts":"2026-12-25T23:35:24.392Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"d0900d09-34e5-4cc6-8f9c-d42ae4b53950","duracaoMs":27}
+{"ts":"2026-12-25T23:35:25.496Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":429,"motivo":"rate_limit","requestId":"e35f29f1-53ff-4623-b36d-13d8cc8839ef"}
+ [32m✓[39m src/lib/server/publico/pedido.int.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 9164[2mms[22m[39m
+     [33m[2m✓[22m[39m mesma chave + mesmo CPF: abre o pedido que já entrou; outra chave: bloqueado [33m 2327[2mms[22m[39m
+     [33m[2m✓[22m[39m mesma chave Pix com outro CPF, na mesma banca: recusado com a MESMA mensagem (D-090) [33m 1155[2mms[22m[39m
+     [33m[2m✓[22m[39m mesmo IP com outro CPF (regra ligada): recusado com a MESMA mensagem [33m 1130[2mms[22m[39m
+     [33m[2m✓[22m[39m com a regra de IP desligada, o mesmo IP faz pedidos com CPFs diferentes [33m 1215[2mms[22m[39m
+     [33m[2m✓[22m[39m limite por IP: passou do limite, 429 [33m 2271[2mms[22m[39m
+{"ts":"2026-12-25T23:35:26.090Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"bc9f894f-c0b6-4163-b730-1db0cae55b45","duracaoMs":105}
+{"ts":"2026-12-25T23:35:26.119Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"c966028a-372e-445a-b690-21266cd6a745","duracaoMs":28}
+{"ts":"2026-12-25T23:35:26.145Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"1364a2fd-b056-4c2b-9f84-47354a6f3ac8","duracaoMs":24}
+{"ts":"2026-12-25T23:35:26.156Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"53234807-a93e-4006-8dbc-09e9149680b2","duracaoMs":10}
+{"ts":"2026-12-25T23:35:26.191Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"46c4c81e-adb9-407f-aae5-012382296e95","duracaoMs":33}
+{"ts":"2026-12-25T23:35:26.202Z","nivel":"info","evento":"requisicao","rota":"pedido/estado","status":200,"requestId":"19ec99c8-efe6-4962-8cb8-3f73d7481e7e","duracaoMs":8}
+{"ts":"2026-12-25T23:35:26.235Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"ada02efa-e18b-4879-9bae-12dd9995bbdb","duracaoMs":29}
+{"ts":"2026-12-25T23:35:26.264Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"bloqueado","requestId":"0029fec5-0485-4263-b00c-bf593407011d"}
+{"ts":"2026-12-25T23:35:26.265Z","nivel":"warn","evento":"recusada","rota":"pedido/estado","status":401,"motivo":"sem_sessao_pedido","requestId":"6606bdd6-7d95-41b3-baeb-e741b9e26628"}
+{"ts":"2026-12-25T23:35:26.297Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"84fa41d3-6734-43b3-bc99-2be1dd51334a","duracaoMs":31}
+{"ts":"2026-12-25T23:35:26.339Z","nivel":"info","evento":"requisicao","rota":"pedido/estado","status":200,"requestId":"d80b3add-94cc-42fd-8c56-2c286b6331e4","duracaoMs":41}
+{"ts":"2026-12-25T23:35:26.370Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"005bb218-8b93-42d5-884b-4f866bb8ce42","duracaoMs":29}
+{"ts":"2026-12-25T23:35:26.374Z","nivel":"warn","evento":"recusada","rota":"pedido/mensagem","status":400,"motivo":"validacao","requestId":"202924a9-88c3-49b4-a2db-bcbb2b8eb4be"}
+{"ts":"2026-12-25T23:35:26.378Z","nivel":"warn","evento":"recusada","rota":"pedido/mensagem","status":429,"motivo":"rate_limit","requestId":"c22e6f88-1d7f-4ac7-b0d6-a825ee70e9f3"}
+{"ts":"2026-12-25T23:35:28.485Z","nivel":"info","evento":"requisicao","rota":"pedido/mensagem","status":201,"requestId":"653de79a-f836-4ace-a74f-5ece7cb5ee9b","duracaoMs":7}
+{"ts":"2026-12-25T23:35:28.490Z","nivel":"info","evento":"requisicao","rota":"pedido/estado","status":200,"requestId":"5dbfaf7d-56d1-431f-9c59-283ab6b6c73f","duracaoMs":4}
+{"ts":"2026-12-25T23:35:28.530Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"e7604e3c-a1e9-49ae-a740-7086949b6a12","duracaoMs":39}
+{"ts":"2026-12-25T23:35:28.540Z","nivel":"info","evento":"requisicao","rota":"pedido/mensagem","status":201,"requestId":"2f6ba852-f841-4727-98b6-8d372b6bdd75","duracaoMs":6}
+{"ts":"2026-12-25T23:35:30.650Z","nivel":"warn","evento":"recusada","rota":"pedido/mensagem","status":409,"motivo":"finalizado","requestId":"1e20d4e0-7bbb-48ef-bb51-ab6b826d52fc"}
+{"ts":"2026-12-25T23:35:30.654Z","nivel":"info","evento":"requisicao","rota":"pedido/estado","status":200,"requestId":"e6bea4b9-3036-40f0-b468-31fa7fbd92b3","duracaoMs":4}
+{"ts":"2026-12-25T23:35:30.889Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"7bea8e3a-b2af-4398-962e-c8947e8ba04c","duracaoMs":234}
+{"ts":"2026-12-25T23:35:30.926Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"82b996f3-6b75-4658-80f0-8c68d29d1875","duracaoMs":34}
+{"ts":"2026-12-25T23:35:30.942Z","nivel":"info","evento":"requisicao","rota":"pedido/realtime","status":200,"requestId":"f3aedf7e-23cd-478d-aede-2b690cbf7662","duracaoMs":15}
+{"ts":"2026-12-25T23:35:48.786Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"df9c23d6-b4af-4f4e-aa1d-2bc333f210e0","duracaoMs":41}
+ [32m✓[39m src/lib/server/publico/espectador.int.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 23077[2mms[22m[39m
+     [33m[2m✓[22m[39m mensagem do espectador entra no chat; texto vazio é recusado [33m 2150[2mms[22m[39m
+     [33m[2m✓[22m[39m prazo de 5 min: resposta no prazo zera o relógio; depois do prazo o pedido é encerrado [33m 2164[2mms[22m[39m
+     [33m[2m✓[22m[39m espectador ouve SÓ o próprio pedido; não ouve outro pedido nem o painel; não consegue emitir [33m 12968[2mms[22m[39m
+     [33m[2m✓[22m[39m moderador com MFA ouve o canal do painel; visitante (anon) ouve as vagas ao vivo [33m 5164[2mms[22m[39m
+{"ts":"2026-12-25T23:35:49.345Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"f193fe8e-8e3d-4966-9aef-ae4c44adb1cd","duracaoMs":95}
+{"ts":"2026-12-25T23:35:49.375Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"f0e573f9-553d-4886-8964-eb5b758111e3","duracaoMs":29}
+{"ts":"2026-12-25T23:35:49.401Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"fff8ac1d-7f55-494f-93d2-8eaa83b5c195","duracaoMs":24}
+{"ts":"2026-12-25T23:35:49.410Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"db0c654a-bb5e-4455-955a-11f067aff6d3","duracaoMs":9}
+{"ts":"2026-12-25T23:35:49.541Z","nivel":"info","evento":"requisicao","rota":"painel/convites/aceitar","status":201,"requestId":"8feb5b42-ea99-45cc-9ebf-c785fa893cd0","duracaoMs":130}
+{"ts":"2026-12-25T23:35:49.653Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"eade2501-8fad-4208-80d3-1ca00b1cd492","duracaoMs":110}
+{"ts":"2026-12-25T23:35:49.679Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"bcf24b15-3acd-4d3e-86a8-768b26173d56","duracaoMs":26}
+{"ts":"2026-12-25T23:35:49.700Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"90c98bbc-a345-4598-a01b-b02a21a4960a","duracaoMs":19}
+{"ts":"2026-12-25T23:35:49.707Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"41ddb3f3-c428-4f17-a96b-f8864f60f2b1","duracaoMs":7}
+{"ts":"2026-12-25T23:35:49.823Z","nivel":"info","evento":"requisicao","rota":"painel/convites/aceitar","status":201,"requestId":"ca3aa0c6-d76b-4734-9a80-4ebb9ffeef12","duracaoMs":115}
+{"ts":"2026-12-25T23:35:49.905Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"c54c9958-febb-43de-bf24-6727ba53241f","duracaoMs":81}
+{"ts":"2026-12-25T23:35:49.930Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"dcef193c-6f62-471b-bcab-1a08a99def3b","duracaoMs":24}
+{"ts":"2026-12-25T23:35:49.958Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"c9b5916c-cb1a-404c-a6d3-7fb523a327c1","duracaoMs":27}
+{"ts":"2026-12-25T23:35:49.969Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"e5e3f896-2970-4827-bbf9-2972f23c8b43","duracaoMs":9}
+{"ts":"2026-12-25T23:35:50.000Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"b2e164ad-bd96-4af5-8a98-458ac1d3fa03","duracaoMs":31}
+{"ts":"2026-12-25T23:35:50.009Z","nivel":"info","evento":"requisicao","rota":"painel/fila","status":200,"requestId":"59511cb9-8d0e-4bfa-b7ae-6b8c1af6c47d","duracaoMs":7}
+{"ts":"2026-12-25T23:35:50.015Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/detalhe","status":200,"requestId":"9675f59e-82c2-4ab5-b9df-e77791579e04","duracaoMs":6}
+{"ts":"2026-12-25T23:35:50.024Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"dda7dfde-42a9-48cd-a82e-883a9a780b98","duracaoMs":8}
+{"ts":"2026-12-25T23:35:50.054Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"a3c5f6ce-f9fd-4896-a75b-2203d4388a69","duracaoMs":30}
+{"ts":"2026-12-25T23:35:50.063Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/assumir","status":200,"requestId":"c256783d-17e1-48a4-b829-8395a3a45cf7","duracaoMs":8}
+{"ts":"2026-12-25T23:35:50.072Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/revelar","status":200,"requestId":"50d2a84b-b53a-4957-9692-c8ae02daa3ee","duracaoMs":8}
+{"ts":"2026-12-25T23:35:50.080Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/copiar-pix","status":200,"requestId":"38980c68-d2f0-4f61-8288-fbee69bf7203","duracaoMs":7}
+{"ts":"2026-12-25T23:35:50.088Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"699342e7-1a42-4067-a465-b47dc959d59a","duracaoMs":6}
+{"ts":"2026-12-25T23:35:50.115Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"e84f0192-9043-4ea9-bedc-ccd3fcdc3ac8","duracaoMs":27}
+{"ts":"2026-12-25T23:35:50.121Z","nivel":"info","evento":"requisicao","rota":"painel/modo-live","status":200,"requestId":"1b4fb7c9-c278-4520-9731-da98816afd4c","duracaoMs":5}
+{"ts":"2026-12-25T23:35:50.126Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/detalhe","status":200,"requestId":"19fd1b46-a56a-4a1f-9ee1-2bfd82ab043c","duracaoMs":5}
+{"ts":"2026-12-25T23:35:50.131Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/detalhe","status":200,"requestId":"9c2b5a4f-be3c-4ad5-af89-fe8c5681bfd6","duracaoMs":4}
+{"ts":"2026-12-25T23:35:50.137Z","nivel":"info","evento":"requisicao","rota":"painel/modo-live","status":200,"requestId":"785de056-e434-46ab-8b49-4b352b28ed92","duracaoMs":5}
+{"ts":"2026-12-25T23:35:50.143Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"6b26fe64-af95-4594-a458-01eb9314e389","duracaoMs":6}
+{"ts":"2026-12-25T23:35:50.171Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"9df7e69d-0b12-4599-85ef-7ebdfd3e5555","duracaoMs":27}
+{"ts":"2026-12-25T23:35:50.180Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/assumir","status":200,"requestId":"07fbf7d6-a8cd-4f0b-96f8-09733389c1c7","duracaoMs":9}
+{"ts":"2026-12-25T23:35:50.189Z","nivel":"warn","evento":"recusada","rota":"painel/pedidos/assumir","status":409,"motivo":"rpc_BP001","requestId":"eb1566e1-3c15-41b1-8885-b1a0e44b84d5"}
+{"ts":"2026-12-25T23:35:50.197Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"0b785a83-bc30-43f5-a85d-899fda89aea2","duracaoMs":6}
+{"ts":"2026-12-25T23:35:50.234Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"31d0e236-4d27-4ff5-a157-e3bc2c89db94","duracaoMs":36}
+{"ts":"2026-12-25T23:35:50.263Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"7ab82ddf-81bc-4dbf-a606-045a471b1eb5","duracaoMs":28}
+{"ts":"2026-12-25T23:35:50.292Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"d5a91f69-e9d1-4106-b5a8-0df1291bf3c0","duracaoMs":28}
+{"ts":"2026-12-25T23:35:50.302Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/assumir","status":200,"requestId":"f40397b6-3ba9-4b05-80fa-6660bdea35f0","duracaoMs":9}
+{"ts":"2026-12-25T23:35:50.312Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/pagar","status":200,"requestId":"67549996-e055-4d25-bddf-db9876d02754","duracaoMs":10}
+{"ts":"2026-12-25T23:35:50.323Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/assumir","status":200,"requestId":"1ec0cdb3-af60-4c39-9044-99495db56ea5","duracaoMs":10}
+{"ts":"2026-12-25T23:35:50.332Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/assumir","status":200,"requestId":"fb1645c5-bf23-49fc-8730-bf6167a1c648","duracaoMs":9}
+{"ts":"2026-12-25T23:35:50.357Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/pagar","status":200,"requestId":"09852680-375f-44e7-af01-0955181e4347","duracaoMs":24}
+{"ts":"2026-12-25T23:35:50.358Z","nivel":"warn","evento":"recusada","rota":"painel/pedidos/pagar","status":409,"motivo":"rpc_BP002","requestId":"38e9b03d-1d1f-445a-9ff0-4ce4110ff88b"}
+{"ts":"2026-12-25T23:35:50.368Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"53a21c98-98d9-4ed6-ba23-15e5f9a08ca3","duracaoMs":7}
+{"ts":"2026-12-25T23:35:50.398Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"1714791a-e0d0-47fb-887a-2eaa5c4c299f","duracaoMs":29}
+{"ts":"2026-12-25T23:35:50.409Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/assumir","status":200,"requestId":"a3bbda1e-e0c3-45aa-b53d-2b4979b471d6","duracaoMs":8}
+{"ts":"2026-12-25T23:35:50.418Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/pagar","status":200,"requestId":"d1a6adfa-f5bc-400c-8503-8c7c3bab567a","duracaoMs":9}
+{"ts":"2026-12-25T23:35:50.418Z","nivel":"warn","evento":"recusada","rota":"painel/pedidos/pagar","status":409,"motivo":"rpc_BP002","requestId":"a789d1b8-8962-4dba-8e6a-175bd75a2082"}
+{"ts":"2026-12-25T23:35:50.424Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/pagar","status":200,"requestId":"3595b98f-c812-4341-b72e-79c5485d3243","duracaoMs":5}
+{"ts":"2026-12-25T23:35:50.429Z","nivel":"warn","evento":"recusada","rota":"painel/pedidos/pagar","status":409,"motivo":"rpc_BP002","requestId":"9faef965-dc36-4908-adfd-f5950b15efac"}
+{"ts":"2026-12-25T23:35:50.438Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"44bc04bd-43c8-48fe-a1b2-db20abd8705c","duracaoMs":7}
+{"ts":"2026-12-25T23:35:50.447Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/editar","status":200,"requestId":"8e337bfa-dc70-412b-b0ca-a81d7e6f60aa","duracaoMs":8}
+{"ts":"2026-12-25T23:35:50.455Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/status","status":200,"requestId":"57a4047e-e8b3-4065-a099-3d5d060ae82d","duracaoMs":8}
+{"ts":"2026-12-25T23:35:50.464Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"02a589e3-456c-4574-811c-9adacb9fa069","duracaoMs":8}
+{"ts":"2026-12-25T23:35:50.492Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"580ea9fc-c149-4044-8a71-4fc64a153893","duracaoMs":28}
+{"ts":"2026-12-25T23:35:50.496Z","nivel":"warn","evento":"recusada","rota":"painel/pedidos/forcar","status":403,"motivo":"nao_owner","requestId":"4c39aadb-ea84-4a20-871f-2f36338c048f"}
+{"ts":"2026-12-25T23:35:50.499Z","nivel":"warn","evento":"recusada","rota":"painel/respostas/salvar","status":403,"motivo":"nao_owner","requestId":"7952df79-799a-45c6-99a5-75b1ebeb925f"}
+{"ts":"2026-12-25T23:35:50.506Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"f41beb3a-68e7-41f1-b959-611d48e93ae0","duracaoMs":6}
+{"ts":"2026-12-25T23:35:50.544Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"e9d11b3d-f586-4880-8159-84645641f6e8","duracaoMs":37}
+{"ts":"2026-12-25T23:35:50.550Z","nivel":"info","evento":"requisicao","rota":"pedido/estado","status":200,"requestId":"52dc4790-c963-44df-b457-63140cddeb67","duracaoMs":5}
+{"ts":"2026-12-25T23:35:50.560Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/banir","status":200,"requestId":"745d55fb-ed48-4a89-a57d-a3ee3cc34d90","duracaoMs":10}
+{"ts":"2026-12-25T23:35:50.565Z","nivel":"warn","evento":"recusada","rota":"pedido/estado","status":401,"motivo":"sessao_pedido_invalida","requestId":"892dbe89-d842-477d-9494-6d0aab086e94"}
+{"ts":"2026-12-25T23:35:50.572Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"ec033a74-1972-47f4-acbf-091e9eeb5163","duracaoMs":7}
+{"ts":"2026-12-25T23:35:50.600Z","nivel":"warn","evento":"recusada","rota":"bancas/pedido","status":409,"motivo":"bloqueado","requestId":"4a35f2f0-4d6b-493f-97df-17ed8669fd29"}
+{"ts":"2026-12-25T23:35:50.631Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"6ffac1fa-9f36-48d3-8a1d-90bb3a71d434","duracaoMs":31}
+{"ts":"2026-12-25T23:35:50.633Z","nivel":"warn","evento":"recusada","rota":"painel/pedidos/banir","status":400,"motivo":"validacao","requestId":"474a327c-2f87-4579-a1c3-e1d60f5cc567"}
+{"ts":"2026-12-25T23:35:50.633Z","nivel":"warn","evento":"recusada","rota":"painel/pedidos/banir","status":400,"motivo":"validacao","requestId":"575e995c-cf99-43a1-a2e5-c5fd72c03c31"}
+ [32m✓[39m src/lib/server/painel/atendimento.int.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1562[2mms[22m[39m
+{"ts":"2026-12-25T23:35:51.242Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"9ae7097b-bf06-4610-8d99-e4a8540116fe","duracaoMs":98}
+{"ts":"2026-12-25T23:35:51.275Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"1a02518a-5b26-4afc-ac2f-27b77b0a0620","duracaoMs":32}
+{"ts":"2026-12-25T23:35:51.297Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"b4d3efc1-2da1-4aad-a749-b45befc0bf90","duracaoMs":21}
+{"ts":"2026-12-25T23:35:51.308Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"ad29dd90-ce23-41de-a086-50fe2dd68b16","duracaoMs":9}
+{"ts":"2026-12-25T23:35:51.359Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"9a0d2061-a3e5-4ebe-a03c-07dc854f15d6","duracaoMs":50}
+{"ts":"2026-12-25T23:35:51.431Z","nivel":"info","evento":"requisicao","rota":"pedido/comprovante","status":201,"requestId":"012f0d1d-215f-4fff-9285-6bf2f9ca47a0","duracaoMs":61}
+{"ts":"2026-12-25T23:35:51.456Z","nivel":"info","evento":"requisicao","rota":"pedido/comprovante/ver","status":200,"requestId":"adc0bbce-f0e7-4c69-8dea-f912209222da","duracaoMs":14}
+{"ts":"2026-12-25T23:35:51.494Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"83a7eeff-c814-4439-8e06-9a4def9b2d77","duracaoMs":30}
+{"ts":"2026-12-25T23:35:51.500Z","nivel":"warn","evento":"recusada","rota":"pedido/comprovante/ver","status":404,"motivo":"anexo","requestId":"8017a477-7e86-4b70-8dee-c082a92d6995"}
+{"ts":"2026-12-25T23:35:51.513Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/comprovante","status":200,"requestId":"37feb252-e96d-48fa-82fe-cc40edbeacd1","duracaoMs":13}
+{"ts":"2026-12-25T23:35:51.521Z","nivel":"info","evento":"requisicao","rota":"pedido/estado","status":200,"requestId":"3c217d4d-4267-4c72-aaf2-782ff20c877d","duracaoMs":6}
+{"ts":"2026-12-25T23:35:51.529Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"62561823-2ed8-4e0b-bd93-69155da16a1b","duracaoMs":7}
+{"ts":"2026-12-25T23:35:51.581Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"2755a6d7-8024-48ef-bef6-233692128d30","duracaoMs":51}
+{"ts":"2026-12-25T23:35:51.585Z","nivel":"warn","evento":"recusada","rota":"pedido/comprovante","status":400,"motivo":"imagem_tipo","requestId":"67edfefc-2847-434b-b85d-488c383cc058"}
+{"ts":"2026-12-25T23:35:52.218Z","nivel":"warn","evento":"recusada","rota":"pedido/comprovante","status":413,"motivo":"imagem_grande","requestId":"a81827e8-e88e-4214-9085-8d1176db274c"}
+{"ts":"2026-12-25T23:35:52.227Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"bd6840f0-601b-4575-a1f8-93c82b7fed76","duracaoMs":7}
+{"ts":"2026-12-25T23:35:52.257Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"8d6b94af-1dbd-48e7-986f-22f788ad9b66","duracaoMs":29}
+{"ts":"2026-12-25T23:35:52.325Z","nivel":"info","evento":"requisicao","rota":"pedido/comprovante","status":201,"requestId":"fd3274e1-42fb-410f-b433-3eb6c0432ec7","duracaoMs":58}
+{"ts":"2026-12-25T23:35:52.340Z","nivel":"warn","evento":"recusada","rota":"painel/bancas/encerrar","status":400,"motivo":"nome_confirmacao","requestId":"7ad59c7a-fee1-4ecd-8f80-18c9a6d480cb"}
+{"ts":"2026-12-25T23:35:52.349Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/encerrar","status":200,"requestId":"e5e1fbd0-01c4-4207-95b4-fdbffdedaa55","duracaoMs":8}
+{"ts":"2026-12-25T23:35:52.357Z","nivel":"warn","evento":"recusada","rota":"pedido/estado","status":401,"motivo":"sessao_pedido_invalida","requestId":"7e85ea27-6850-4acf-974f-02b709dac07f"}
+{"ts":"2026-12-25T23:35:52.400Z","nivel":"info","evento":"limpeza","quantidade":2,"tentativas":0}
+{"ts":"2026-12-25T23:35:52.416Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"99cfadb3-ed1c-43b6-b2d9-b22121792358","duracaoMs":7}
+{"ts":"2026-12-25T23:35:52.444Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"7d57672d-5ad0-4629-90dc-9e8b28cdd7d7","duracaoMs":28}
+{"ts":"2026-12-25T23:35:52.491Z","nivel":"info","evento":"requisicao","rota":"pedido/comprovante","status":201,"requestId":"47cb02b2-4387-4143-a4d9-03ba2fccc5d6","duracaoMs":38}
+{"ts":"2026-12-25T23:35:52.503Z","nivel":"info","evento":"requisicao","rota":"painel/pedidos/apagar-dados","status":200,"requestId":"bbaa6184-2b0c-4081-acd9-b4dc72bd9f11","duracaoMs":11}
+{"ts":"2026-12-25T23:35:52.507Z","nivel":"warn","evento":"recusada","rota":"pedido/estado","status":401,"motivo":"sessao_pedido_invalida","requestId":"7c2ccf35-4e41-45bf-b96a-de58cddc5e18"}
+{"ts":"2026-12-25T23:35:52.537Z","nivel":"info","evento":"limpeza","quantidade":2,"tentativas":0}
+{"ts":"2026-12-25T23:35:52.543Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"c60ca010-418e-441e-be7d-97fff106301d","duracaoMs":7}
+{"ts":"2026-12-25T23:35:52.550Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"fb4beaa7-3b3f-439c-a9b8-b20c9caa5eca","duracaoMs":7}
+{"ts":"2026-12-25T23:35:52.556Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/encerrar","status":200,"requestId":"c4ee80e2-63f9-40c3-9ead-8a1151d36aed","duracaoMs":6}
+{"ts":"2026-12-25T23:35:52.559Z","nivel":"info","evento":"limpeza","quantidade":0,"tentativas":0}
+{"ts":"2026-12-25T23:35:52.564Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/apagar-historico","status":200,"requestId":"776002a5-c23d-4312-b911-78d01f1ed3f7","duracaoMs":7}
+{"ts":"2026-12-25T23:35:52.566Z","nivel":"warn","evento":"recusada","rota":"interno/limpeza","status":401,"requestId":"861da8c7-c790-4f75-b4e6-147ad18cf125"}
+{"ts":"2026-12-25T23:35:52.566Z","nivel":"warn","evento":"recusada","rota":"interno/limpeza","status":401,"requestId":"ae21c4c2-155a-4e6f-a17a-03dd61e909a2"}
+{"ts":"2026-12-25T23:35:52.574Z","nivel":"info","evento":"limpeza","rota":"interno/limpeza","status":200,"requestId":"1bd62730-1e2c-4521-ab22-ebdd4f74ebed"}
+ [32m✓[39m src/lib/server/encerramento.int.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1674[2mms[22m[39m
+     [33m[2m✓[22m[39m texto com cara de imagem e arquivo acima de 5 MB são recusados, e nada vai para o Storage [33m 698[2mms[22m[39m
+ [32m✓[39m src/lib/server/seguranca.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m src/lib/validacao/pedido.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 272[2mms[22m[39m
+{"ts":"2026-12-25T23:35:53.772Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"0c9fc59a-3202-4b95-acff-d117167dd8a7","duracaoMs":94}
+{"ts":"2026-12-25T23:35:53.801Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"748c81f1-3db8-47d4-9c39-5d65656cac9a","duracaoMs":28}
+{"ts":"2026-12-25T23:35:53.826Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"ffb068fb-7290-4e69-bfb4-332c3849d79c","duracaoMs":23}
+{"ts":"2026-12-25T23:35:53.835Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"94293db5-50fe-4d88-900c-715ae1fb8980","duracaoMs":9}
+{"ts":"2026-12-25T23:35:53.844Z","nivel":"info","evento":"requisicao","rota":"painel/convites/criar","status":201,"requestId":"b9e5203b-b1d9-4948-a67d-7b39f5d66087","duracaoMs":7}
+{"ts":"2026-12-25T23:35:53.847Z","nivel":"error","evento":"dependencia_fora","rota":"painel/convites/aceitar","dependencia":"turnstile","requestId":"90bfbb47-f735-4073-851b-579408f82fe9"}
+{"ts":"2026-12-25T23:35:53.853Z","nivel":"error","evento":"dependencia_fora","rota":"painel/entrar","dependencia":"supabase","requestId":"22cd228d-edae-4e60-9ad5-ca1f4c9cee14"}
+{"ts":"2026-12-25T23:35:53.855Z","nivel":"error","evento":"dependencia_fora","rota":"pedido/estado","dependencia":"supabase","requestId":"a3a3fe6b-0c2d-443c-b8b7-6ae25fec5444"}
+{"ts":"2026-12-25T23:35:53.864Z","nivel":"error","evento":"dependencia_fora","rota":"bancas/pedido","dependencia":"supabase","requestId":"b3775ebb-3052-4207-9ac9-694bb0cc31a1"}
+ [32m✓[39m src/lib/server/falhas.int.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 454[2mms[22m[39m
+ [32m✓[39m src/lib/server/imagem.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+ [32m✓[39m src/lib/server/cripto.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/lib/server/cf-access.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+{"ts":"2026-12-25T23:35:54.961Z","nivel":"info","evento":"requisicao","rota":"painel/entrar","status":200,"requestId":"95b11c75-91b5-4a76-877b-2b800c48fd91","duracaoMs":92}
+{"ts":"2026-12-25T23:35:54.991Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/inscrever","status":200,"requestId":"36b43d12-2817-4053-a84a-369a09e9b6da","duracaoMs":29}
+{"ts":"2026-12-25T23:35:55.017Z","nivel":"info","evento":"requisicao","rota":"painel/mfa/verificar","status":200,"requestId":"a488cdda-411c-4b42-a8d7-75fc7ca94f33","duracaoMs":24}
+{"ts":"2026-12-25T23:35:55.028Z","nivel":"info","evento":"requisicao","rota":"painel/bancas/criar","status":201,"requestId":"8c77bd06-94e3-4a93-b6e1-67f87985f8e8","duracaoMs":11}
+{"ts":"2026-12-25T23:35:55.062Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"39d39e2c-622f-4d21-8ef0-e810c19e4b64","duracaoMs":34}
+{"ts":"2026-12-25T23:35:55.093Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"8480b6d9-4bad-4465-9f67-d8f3f08f17e4","duracaoMs":30}
+{"ts":"2026-12-25T23:35:55.124Z","nivel":"info","evento":"requisicao","rota":"bancas/pedido","status":201,"requestId":"e6b3058c-85fd-477f-8813-f0f510c1eac7","duracaoMs":30}
+ [32m✓[39m src/lib/server/rotacao.int.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 472[2mms[22m[39m
+ [32m✓[39m src/lib/mascara.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/lib/env.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/theme/contrast.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/test/util.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m155 passed[39m[22m[90m (155)[39m
+[2m   Start at [22m 23:35:12
+[2m   Duration [22m 43.37s[2m (transform 287ms, setup 0ms, import 1.49s, tests 40.25s, environment 1ms)[22m
+

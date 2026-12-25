@@ -1,0 +1,20 @@
+├ ƒ /painel/bancas/[id]/atendimento
+├ ƒ /painel/bancas/nova
+├ ƒ /painel/banidos
+├ ƒ /painel/convite
+├ ƒ /painel/diagnostico
+├ ƒ /painel/entrar
+├ ƒ /painel/equipe
+├ ƒ /painel/mfa
+├ ƒ /painel/respostas
+├ ƒ /painel/sessoes
+├ ƒ /pedido
+└ ƒ /privacidade
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+standalone pronto: .next/standalone (public e .next/static copiados)

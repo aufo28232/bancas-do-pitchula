@@ -1,0 +1,52 @@
+All services bind to 0.0.0.0 (network-accessible, not just localhost)
+Studio, pgMeta (/pg/*), and analytics have no authentication
+
+WARN: auth.email.enable_signup is deprecated and will be removed in v4, use auth.email.enabled instead.
+WARN: auth.sms.enable_signup is deprecated and will be removed in v4, use auth.sms.enabled instead.
+[2m      Tests [22m [1m[32m65 passed[39m[22m[90m (65)[39m
+[2m   Start at [22m 23:38:51
+[2m   Duration [22m 42.16s[2m (transform 255ms, setup 0ms, import 1.14s, tests 40.28s, environment 1ms)[22m
+
+na nuvem: 31 pedidos, 49 contas
+  conferindo a estrutura (nuvem x VPS)
+  lendo os dados da nuvem (uma fotografia só, consistente)
+  gravando na VPS (tudo ou nada)
+  conferindo as contagens
+    app.audit_anchor             0
+    app.audit_log                146
+    app.auth_provisioning        0
+    app.auth_purge_queue         2
+    app.banca_stats              24
+    app.bancas                   24
+    app.bans                     2
+    app.idempotency_keys         38
+    app.known_devices            15
+    app.order_attachments        1
+    app.order_messages           38
+    app.order_sessions           30
+    app.orders                   31
+    app.quick_replies            3
+    app.security_alerts          6
+    app.staff                    12
+    app.staff_invites            10
+    app.staff_sessions           15
+    app.storage_purge_queue      2
+    auth.identities              14
+    auth.mfa_factors             10
+    auth.users                   49
+  dados copiados e conferidos.
+na VPS depois da cópia: 31 pedidos, 10 fatores de MFA
+  ok    auth no ar
+  ok    auth: login anônimo ligado, com captcha
+  ok    gateway recusa chamada sem apikey
+  ok    rest: função pública responde (service role)
+  ok    rest: tabelas fora da API
+  ok    storage: bucket comprovantes privado
+  ok    tempo real: conecta e recusa canal público
+Tudo certo no Supabase da VPS.
+2026-12-25T23:39:41+00:00 backup ok: 708K banco, 4.0K arquivos
+total 720
+drwx------ 2 runner runner   4096 Dec 25 23:39 .
+drwxr-xr-x 7 runner runner   4096 Dec 25 23:39 ..
+-rw------- 1 runner runner    597 Dec 25 23:39 arquivos_2026-12-25_2339.tar.gz
+-rw------- 1 runner runner 723774 Dec 25 23:39 banco_2026-12-25_2339.dump

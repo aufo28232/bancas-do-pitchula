@@ -1,0 +1,9 @@
+NAME                                                                     MEM USAGE / LIMIT
+realtime-dev.supabase-realtime                                           207.3MiB / 15.61GiB
+supabase-api-gw-1                                                        21.42MiB / 15.61GiB
+supabase-storage-1                                                       81.71MiB / 15.61GiB
+supabase-auth-1                                                          10.49MiB / 15.61GiB
+supabase-rest-1                                                          16.11MiB / 15.61GiB
+supabase-db-1                                                            113.5MiB / 15.61GiB
+6502f2aa2a08422cb334b518988dcfcb_hiettserverlessredishttplatest_6adb3a   61.98MiB / 15.61GiB
+65b6fb5045b541daa2a5e4a8e4a93eb9_redis7alpine_11d1d0                     3.746MiB / 15.61GiB

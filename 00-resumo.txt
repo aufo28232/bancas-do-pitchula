@@ -1,0 +1,4 @@
+run_id=51864110434
+sha=1b17d0a6f084ea3171ffbdd5c9dd1d63e7c696c4
+status=success
+quando=2026-12-25T23:39:41Z

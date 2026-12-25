@@ -1,0 +1,64 @@
+== 1/7 Conferindo a VPS
+== 2/7 Chaves
+• /home/runner/work/_temp/supabase.env já existe: mantendo as chaves atuais.
+== 3/7 Baixando as imagens e subindo os serviços (a primeira vez leva alguns minutos)
+ Image supabase/storage-api:v1.112.8 Pulling 
+ Image postgrest/postgrest:v14.18 Pulling 
+ Image supabase/realtime:v2.190.20 Pulling 
+ Image supabase/postgres:17.6.1.136 Pulling 
+ Image supabase/gotrue:v2.200.0 Pulling 
+ Image envoyproxy/envoy:v1.39.6 Pulling 
+ Image postgrest/postgrest:v14.18 Pulled 
+ Image envoyproxy/envoy:v1.39.6 Pulled 
+ Image supabase/gotrue:v2.200.0 Pulled 
+ Image supabase/realtime:v2.190.20 Pulled 
+ Image supabase/storage-api:v1.112.8 Pulled 
+ Image supabase/postgres:17.6.1.136 Pulled 
+ Container supabase-db-1 Running 
+ Container supabase-auth-1 Running 
+ Container supabase-rest-1 Running 
+ Container supabase-storage-1 Running 
+ Container realtime-dev.supabase-realtime Running 
+ Container supabase-api-gw-1 Running 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Healthy 
+ Container supabase-db-1 Healthy 
+ Container supabase-db-1 Healthy 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Healthy 
+ Container supabase-auth-1 Waiting 
+ Container supabase-storage-1 Waiting 
+ Container supabase-auth-1 Healthy 
+ Container supabase-storage-1 Healthy 
+== 4/7 Esperando cada serviço ficar pronto
+  aguardando banco ok
+  aguardando login (auth) ok
+  aguardando arquivos (storage) ok
+  aguardando tempo real ok
+  aguardando gateway ok
+== 5/7 Tempo real: só canais privados e limites para fila cheia
+ Container supabase-db-1 Running 
+ Container realtime-dev.supabase-realtime Running 
+ Container supabase-db-1 Waiting 
+ Container supabase-db-1 Healthy 
+  aguardando tempo real (de novo) ok
+== 6/7 Estrutura do banco (migrations do repositório)
+NOTICE:  schema "supabase_migrations" already exists, skipping
+NOTICE:  relation "schema_migrations" already exists, skipping
+• Banco em dia: nenhuma migration nova.
+  aguardando API (rest) carregar a estrutura nova ok
+• Vault: limpeza_url e limpeza_segredo gravados.
+== 7/7 Teste rápido pelo gateway e backup diário
+  ok    auth no ar
+  ok    auth: login anônimo ligado, com captcha
+  ok    gateway recusa chamada sem apikey
+  ok    rest: função pública responde (service role)
+  ok    rest: tabelas fora da API
+  ok    storage: bucket comprovantes privado
+  ok    tempo real: conecta e recusa canal público
+Tudo certo no Supabase da VPS.
+
+Pronto: o Supabase da VPS está no ar, VAZIO, e o site ainda usa o da nuvem.
+Próximo passo (num dia sem live): bash deploy/supabase/migrar-da-nuvem.sh
