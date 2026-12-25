@@ -1,4 +1,4 @@
-import { getSupabaseEnv } from "@/lib/env";
+import { getSupabaseEnv, urlSupabaseServidor } from "@/lib/env";
 import { DependencyUnavailableError } from "./errors";
 import { rpc } from "./postgrest";
 
@@ -29,7 +29,7 @@ async function chamar(
 
   let resposta: Response;
   try {
-    resposta = await fetch(`${env.SUPABASE_URL.replace(/\/$/, "")}/auth/v1${caminho}`, {
+    resposta = await fetch(`${urlSupabaseServidor(env)}/auth/v1${caminho}`, {
       method: metodo,
       headers,
       body: opcoes.corpo === undefined ? undefined : JSON.stringify(opcoes.corpo),

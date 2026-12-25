@@ -1,4 +1,4 @@
-import { getSupabaseEnv } from "@/lib/env";
+import { getSupabaseEnv, urlSupabaseServidor } from "@/lib/env";
 import { DependencyUnavailableError } from "./errors";
 
 /**
@@ -50,7 +50,7 @@ export async function rpc<T>(funcao: string, args: Record<string, unknown>, cred
   const env = getSupabaseEnv();
   let resposta: Response;
   try {
-    resposta = await fetch(`${env.SUPABASE_URL.replace(/\/$/, "")}/rest/v1/rpc/${funcao}`, {
+    resposta = await fetch(`${urlSupabaseServidor(env)}/rest/v1/rpc/${funcao}`, {
       method: "POST",
       headers: cabecalhos(cred),
       body: JSON.stringify(args),

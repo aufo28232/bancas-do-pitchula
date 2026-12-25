@@ -1,0 +1,6 @@
+Os arquivos em volumes/ e a estrutura de docker-compose.yml vêm do diretório
+docker/ do repositório https://github.com/supabase/supabase (commit 9824607,
+25/12/2026), licenciado sob Apache License 2.0. Alterações: só os serviços que
+o site usa, sem portas publicadas, segredos gerados na instalação e ajustes de
+memória e de configuração descritos em DECISIONS.md (D-094).
+Os arquivos de volumes/ estão sem alteração.

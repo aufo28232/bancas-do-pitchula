@@ -656,6 +656,35 @@ Testado na integração (sem token, outra origem, cross-site).
 - **Mitigação:** o servidor passa a esperar até 20 s (antes 8 s) por Supabase e Auth. É melhor demorar do que dar erro, e com D-091 repetir é seguro.
 - **Recomendado:** plano Pro do Supabase (instância Micro, mais memória e conexões). O projeto está em us-east-1; um projeto em São Paulo reduziria a latência, mas exige migrar os dados.
 
+## D-094 · Supabase na própria VPS (25/12/2026)
+
+**Status:** Kit implementado e testado no CI; migração dos dados pendente (feita pelo dono, num dia sem live).
+- **Motivo:** D-093. A instância Nano do plano grátis ficava sem memória (426 MB no total, swap cheio), e a API levava até 25 s nas lives. A VPS tem 8 GB, e o Supabase completo usa cerca de 2,5 a 3 GB.
+- **Como:** `deploy/supabase/` traz o docker/ oficial do Supabase (Apache-2.0, commit 9824607), só com db, auth, rest, realtime, storage (em disco) e o gateway Envoy. Ficam de fora Studio, meta, analytics, imgproxy, functions e supavisor.
+  - Nenhuma porta é publicada. Só o gateway entra na rede do app, com o nome `supabase-gw`.
+  - O cloudflared expõe esse gateway em `api.<domínio>`, porque o navegador precisa dele para o tempo real e para as URLs assinadas.
+- **Configuração espelhada** de `supabase/config.toml` e da nuvem:
+  - PostgREST expõe só o schema `api`.
+  - Auth: login anônimo com captcha Turnstile, senha com no mínimo 12 caracteres, JWT de 300 s, rotação de refresh, MFA TOTP, limites de 3000.
+  - Realtime: só canais privados (`private_only`). O limite de conexões sobe de 200 (grátis) para 5000.
+  - Bucket privado `comprovantes`; pg_cron, pg_net e Vault.
+- **Chaves:** são todas novas, geradas na VPS em `/etc/bancas/supabase.env` (600) e nunca impressas. As chaves S3 do Storage não usam os valores públicos do exemplo oficial. Com isso, as chaves da nuvem que passaram pelo chat deixam de valer para o site.
+- **App:** `SUPABASE_URL_INTERNA` é opcional e vale só para chamadas do servidor. `SUPABASE_URL` continua sendo o endereço público, usado pelo navegador, pela CSP e pelas URLs assinadas.
+- **Migrations:** `aplicar-migrations.sh` aplica cada arquivo numa transação e registra em `supabase_migrations.schema_migrations`. `atualizar.sh` roda isso antes de subir o app novo.
+- **Migração:**
+  - `migrar-da-nuvem.sh` confere tudo antes, exige todas as bancas encerradas e para o app.
+  - Copia `app.*` e `auth.users`/`identities`/`mfa_factors` numa fotografia consistente, gravada numa transação única, e confere as contagens.
+  - Depois troca o `.env` (com cópia) e religa o app. `voltar-para-nuvem.sh` desfaz em 1 minuto.
+  - As senhas (bcrypt) e o MFA (segredos sem cifra na nuvem, conferido) seguem valendo.
+- **Achados na nuvem (25/12):**
+  - A migration 20261028002000 (D-091) **não estava aplicada**: os avisos de posição para cada pessoa da fila continuavam ativos e `srv_reclaim_order` não existia. O arquivo foi enviado ao dono.
+  - O Vault não tinha `limpeza_url`/`limpeza_segredo`, então a limpeza de comprovantes nunca rodou (125 na fila). O instalador da VPS grava os dois.
+- **Backup:** `backup.sh` roda todo dia (cron às 04:17): pg_dump completo mais o Storage, guardados 14 dias em `/var/backups/bancas`. Ainda falta uma cópia fora da VPS.
+- **Teste:** o job `supabase-vps` do CI:
+  - sobe o kit do zero, roda o instalador duas vezes e o teste rápido;
+  - roda `pnpm test`, pgTAP e E2E contra o kit, com URL pública e interna diferentes;
+  - testa a cópia de dados a partir de um Supabase com os dados dos testes de integração.
+
 ---
 
 ## Registro de mudanças
@@ -683,3 +712,4 @@ Testado na integração (sem token, outra origem, cross-site).
 | 31/10/2026 | Desempenho com fila cheia; tentar de novo recupera o pedido (D-091) |
 | 02/12/2026 | Casa sempre digitada; foto única (D-092) |
 | 02/12/2026 | Espera de 20 s pelo Supabase sob carga (D-093) |
+| 25/12/2026 | Supabase na própria VPS: kit, migração e backup (D-094) |

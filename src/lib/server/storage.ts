@@ -1,4 +1,4 @@
-import { getSupabaseEnv } from "@/lib/env";
+import { getSupabaseEnv, urlSupabasePublica, urlSupabaseServidor } from "@/lib/env";
 import { DependencyUnavailableError } from "./errors";
 
 /**
@@ -12,7 +12,7 @@ function base(): { url: string; headers: Record<string, string> } {
   const env = getSupabaseEnv();
   const headers: Record<string, string> = { apikey: env.SUPABASE_SERVICE_ROLE_KEY };
   if (!env.SUPABASE_SERVICE_ROLE_KEY.startsWith("sb_")) headers.Authorization = `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`;
-  return { url: `${env.SUPABASE_URL.replace(/\/$/, "")}/storage/v1`, headers };
+  return { url: `${urlSupabaseServidor(env)}/storage/v1`, headers };
 }
 
 async function chamar(caminho: string, init: RequestInit & { headers?: Record<string, string> }): Promise<Response> {
@@ -59,7 +59,8 @@ export async function urlAssinada(nome: string, segundos = 60): Promise<string> 
   const d = (await r.json()) as { signedURL?: unknown; signedUrl?: unknown };
   const relativa = typeof d.signedURL === "string" ? d.signedURL : typeof d.signedUrl === "string" ? d.signedUrl : null;
   if (!relativa) throw new DependencyUnavailableError("supabase");
-  return `${base().url}${relativa.startsWith("/") ? "" : "/"}${relativa}`;
+  // A URL assinada é aberta pelo NAVEGADOR: sempre com o endereço público (D-094).
+  return `${urlSupabasePublica(getSupabaseEnv())}/storage/v1${relativa.startsWith("/") ? "" : "/"}${relativa}`;
 }
 
 /** Apaga vários objetos. Objeto que já não existe não é erro (a exclusão é idempotente). */

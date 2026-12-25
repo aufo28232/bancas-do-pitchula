@@ -19,7 +19,13 @@ export const serverEnvSchema = z.object({
 });
 
 export const supabaseEnvSchema = z.object({
+  /** Endereço PÚBLICO do Supabase: o navegador usa (tempo real, URLs assinadas) e a CSP libera. */
   SUPABASE_URL: z.url({ protocol: /^https?$/ }),
+  /**
+   * Opcional (D-094): endereço do Supabase visto de DENTRO do servidor, quando ele roda
+   * na mesma máquina (ex.: http://supabase-gw:8000). Só o servidor usa; vazio = SUPABASE_URL.
+   */
+  SUPABASE_URL_INTERNA: z.preprocess((v) => (v === "" ? undefined : v), z.url({ protocol: /^https?$/ }).optional()),
   SUPABASE_ANON_KEY: z.string().min(20),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
 });
@@ -65,6 +71,16 @@ export function getServerEnv(): ServerEnv {
 
 export function getSupabaseEnv(): SupabaseEnv {
   return parseEnv(supabaseEnvSchema, process.env);
+}
+
+/** Base das chamadas do SERVIDOR ao Supabase (sem barra no fim). */
+export function urlSupabaseServidor(env: SupabaseEnv): string {
+  return (env.SUPABASE_URL_INTERNA ?? env.SUPABASE_URL).replace(/\/$/, "");
+}
+
+/** Base PÚBLICA do Supabase (sem barra no fim): o que vai para o navegador. */
+export function urlSupabasePublica(env: SupabaseEnv): string {
+  return env.SUPABASE_URL.replace(/\/$/, "");
 }
 
 export function getSecurityEnv(): SecurityEnv {

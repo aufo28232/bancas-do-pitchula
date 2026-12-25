@@ -221,3 +221,169 @@ jobs:
         run: pnpm exec vitest run --exclude "**/*.int.test.ts"
       - name: Build
         run: pnpm build
+
+  supabase-vps:
+    # D-094: sobe o kit deploy/supabase do zero (como na VPS), roda TODOS os testes
+    # do site contra ele e testa a cópia de dados "nuvem -> VPS" (a "nuvem" aqui é o
+    # Supabase local do CLI, com os dados que os testes de integração deixam).
+    name: supabase na VPS (kit) · testes · cópia de dados
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+    services:
+      redis:
+        image: redis:7-alpine
+      srh:
+        image: hiett/serverless-redis-http:latest
+        ports:
+          - 8079:80
+        env:
+          SRH_MODE: env
+          SRH_TOKEN: token-local-de-teste
+          SRH_CONNECTION_STRING: redis://redis:6379
+    env:
+      SUPABASE_AUTH_CAPTCHA_SECRET: 1x0000000000000000000000000000000AA
+      TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+      UPSTASH_REDIS_REST_URL: http://127.0.0.1:8079
+      UPSTASH_REDIS_REST_TOKEN: token-local-de-teste
+      SITE_URL: http://localhost:3000
+      DEPLOY_MODE: managed
+      NEXT_TELEMETRY_DISABLED: "1"
+      LOGS: ${{ github.workspace }}/.ci-logs
+      SUPABASE_PUBLIC_URL: http://localhost:8000
+      SUPABASE_COMPOSE_EXTRA: -f ${{ github.workspace }}/deploy/supabase/docker-compose.ci.yml
+      SUPABASE_TESTE_URL: http://127.0.0.1:8000
+      SEM_CRON: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Preparar
+        run: |
+          mkdir -p "$LOGS"
+          # O kit lê estes caminhos em vez de /etc/bancas e /var/lib (só no CI).
+          {
+            echo "SUPABASE_ENV_FILE=$RUNNER_TEMP/supabase.env"
+            echo "BANCAS_ENV_FILE=$RUNNER_TEMP/bancas.env"
+            echo "SUPABASE_DADOS=$RUNNER_TEMP/sbdados"
+            echo "BACKUP_DESTINO=$RUNNER_TEMP/backups"
+          } >> "$GITHUB_ENV"
+          PM=$(node -p "require('./package.json').packageManager || ''")
+          npm install -g "${PM:-pnpm@latest}"
+          pnpm install --frozen-lockfile 2>&1 | tail -3
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Instalar o kit do zero (como na VPS)
+        run: |
+          set -o pipefail
+          docker network create bancas_interna
+          umask 077
+          printf 'SITE_URL=%s\nTURNSTILE_SECRET_KEY=%s\n' "$SITE_URL" "$TURNSTILE_SECRET_KEY" > "$BANCAS_ENV_FILE"
+          umask 022
+          { time bash deploy/supabase/instalar-supabase.sh; } 2>&1 | tee "$LOGS/v01-instalar.log"
+          bash deploy/supabase/sb.sh ps --format 'table {{.Service}}\t{{.Status}}' | tee -a "$LOGS/v01-instalar.log"
+          docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}' | tee "$LOGS/v01-memoria.log"
+
+      - name: Rodar de novo não muda nada (idempotente)
+        run: |
+          set -o pipefail
+          bash deploy/supabase/instalar-supabase.sh 2>&1 | tee "$LOGS/v02-reinstalar.log"
+          grep -q "nenhuma migration nova" "$LOGS/v02-reinstalar.log"
+
+      - name: Variáveis do site apontando para o kit
+        run: |
+          ler() { grep -E "^$2=" "$1" | cut -d= -f2-; }
+          {
+            # Pública (navegador) e interna (servidor) diferentes, como na VPS.
+            echo "SUPABASE_URL=http://localhost:8000"
+            echo "SUPABASE_URL_INTERNA=http://127.0.0.1:8000"
+            echo "SUPABASE_ANON_KEY=$(ler "$SUPABASE_ENV_FILE" ANON_KEY)"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$(ler "$SUPABASE_ENV_FILE" SERVICE_ROLE_KEY)"
+            echo "DB_URL=postgresql://postgres:$(ler "$SUPABASE_ENV_FILE" POSTGRES_PASSWORD)@127.0.0.1:5432/postgres"
+            echo "HMAC_KEYS={\"1\":\"$(openssl rand -base64 32)\"}"
+            echo "HMAC_ACTIVE=1"
+            echo "DATA_ENC_KEYS={\"1\":\"$(openssl rand -base64 32)\"}"
+            echo "DATA_ENC_ACTIVE=1"
+            echo "LIMPEZA_SECRET=$(ler "$BANCAS_ENV_FILE" LIMPEZA_SECRET)"
+          } >> "$GITHUB_ENV"
+          echo "variáveis exportadas (valores não são exibidos)"
+
+      - name: pnpm test contra o kit
+        run: set -o pipefail; pnpm test 2>&1 | tee "$LOGS/v03-test.log"
+
+      - name: test:db (pgTAP) contra o kit
+        run: set -o pipefail; supabase test db --db-url "$DB_URL" 2>&1 | tee "$LOGS/v04-test-db.log"
+
+      - name: pnpm build
+        run: set -o pipefail; pnpm build 2>&1 | tail -20 | tee "$LOGS/v05-build.log"
+
+      - name: pnpm test:e2e contra o kit
+        run: |
+          set -o pipefail
+          pnpm exec playwright install --with-deps chromium 2>&1 | tail -2
+          pnpm test:e2e 2>&1 | tee "$LOGS/v06-test-e2e.log"
+
+      - name: Cópia de dados nuvem -> VPS (a "nuvem" é o Supabase do CLI)
+        run: |
+          set -o pipefail
+          {
+            supabase start -x studio,imgproxy,logflare,vector,supavisor,edge-runtime,postgres-meta 2>&1 | grep -viE 'key|secret|jwt|token' | tail -3
+            # Popula a "nuvem" com os dados que os testes de integração criam.
+            eval "$(supabase status -o env)"
+            SUPABASE_URL="$API_URL" SUPABASE_URL_INTERNA="" SUPABASE_ANON_KEY="${ANON_KEY:-$PUBLISHABLE_KEY}" \
+              SUPABASE_SERVICE_ROLE_KEY="${SERVICE_ROLE_KEY:-$SECRET_KEY}" DB_URL="$DB_URL" \
+              pnpm exec vitest run --reporter=dot int.test 2>&1 | tail -4
+            source deploy/supabase/comum.sh
+            NUVEM_DB=$(docker ps --format '{{.Names}}' | grep -m1 '^supabase_db_')
+            REDE=$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' "$NUVEM_DB" | awk '{print $1}')
+            docker network connect "$REDE" "$(sb ps -q db)"
+            echo "na nuvem: $(docker exec "$NUVEM_DB" psql -U postgres -tAc 'select count(*) from app.orders') pedidos, $(docker exec "$NUVEM_DB" psql -U postgres -tAc 'select count(*) from auth.users') contas"
+            printf 'host=%s port=5432 user=postgres dbname=postgres sslmode=disable\npostgres\n' "$NUVEM_DB" \
+              | sb exec -T db bash -c "$(cat deploy/supabase/copiar-dados.sh)"
+            pedidos=$(psql_admin -tA -c "select count(*) from app.orders" | tr -d '[:space:]')
+            fatores=$(psql_admin -tA -c "select count(*) from auth.mfa_factors" | tr -d '[:space:]')
+            echo "na VPS depois da cópia: $pedidos pedidos, $fatores fatores de MFA"
+            test "$pedidos" -gt 0
+            test "$fatores" -gt 0
+            bash deploy/supabase/testar.sh
+            bash deploy/supabase/backup.sh
+            ls -la "$BACKUP_DESTINO"
+          } 2>&1 | tee "$LOGS/v07-copia.log"
+
+      - name: Logs dos serviços em caso de falha (sem segredos)
+        if: failure()
+        run: |
+          for s in db auth rest realtime storage api-gw; do
+            bash deploy/supabase/sb.sh logs --no-color --tail 80 "$s" 2>&1 | grep -viE 'key|secret|jwt|token|password|senha' > "$LOGS/diag-$s.log" || true
+          done
+
+      - name: Publicar saída no branch ci-logs-vps
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "run_id=${{ github.run_id }}"
+            echo "sha=${{ github.sha }}"
+            echo "status=${{ job.status }}"
+            date -u +"quando=%Y-%m-%dT%H:%M:%SZ"
+          } > "$LOGS/00-resumo.txt"
+          if [ -d test-results/capturas ]; then cp -r test-results/capturas "$LOGS/capturas"; fi
+          cd "$LOGS"
+          git init -q -b ci-logs-vps
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "logs do kit ${{ github.run_id }} (${{ github.sha }})"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ci-logs-vps
